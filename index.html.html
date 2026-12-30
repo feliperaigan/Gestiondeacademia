@@ -66,954 +66,569 @@
 </head>
 <body class="bg-slate-100 text-slate-800 dark:bg-navy-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-red-600 selection:text-white">
 
-  <!-- Contenedor Principal -->
-  <div class="min-h-screen flex flex-col lg:flex-row">
-
-    <!-- Barra Superior Móvil / Tablet -->
-    <header class="lg:hidden bg-navy-900 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-md border-b border-slate-800">
-      <div class="flex items-center gap-3">
-        <button id="mobileMenuBtn" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 focus:outline-none" aria-label="Abrir menú">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-        <div class="flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-red-600 text-white font-extrabold text-sm tracking-tight shadow">TKD</span>
-          <span id="mobileAcademyName" class="font-bold text-sm sm:text-base truncate max-w-[190px]">Academia Ciudad del Niño</span>
+  <!-- Pantalla de Inicio de Sesión (Login) -->
+  <div id="loginScreen" class="fixed inset-0 z-[100] bg-gradient-to-br from-navy-950 via-navy-900 to-slate-900 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white dark:bg-navy-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div class="bg-gradient-to-r from-red-700 to-red-600 p-6 text-white text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-white/15 backdrop-blur-xs border border-white/25 flex items-center justify-center text-2xl font-black shadow-lg">
+          태권
         </div>
+        <h2 id="loginAcademyName" class="text-xl font-extrabold mt-3 tracking-tight">Academia Ciudad del Niño</h2>
+        <p class="text-xs text-red-100 mt-1">Acceso al Sistema de Gestión Integral</p>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400" title="Cambiar tema claro/oscuro">
-          <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="p-6 space-y-4">
+        <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-semibold text-rose-700 dark:text-rose-300">
+          Usuario o contraseña incorrectos.
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Usuario o Correo Electrónico</label>
+          <input type="text" id="loginUsername" required autocomplete="username" placeholder="Ej. admin@academia.cl" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Contraseña</label>
+          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-md shadow-red-900/20 transition-colors">
+          Ingresar al Sistema
         </button>
-      </div>
-    </header>
+        <div class="text-center pt-1">
+          <button type="button" onclick="toggleAuthMode('register')" class="text-xs font-bold text-red-600 dark:text-red-400 hover:underline">
+            ¿No tienes cuenta? Crear usuario con correo electrónico
+          </button>
+        </div>
+        <p class="text-[11px] text-center text-slate-400 pt-1">
+          Acceso inicial: <strong class="text-slate-600 dark:text-slate-300 font-mono">admin@academia.cl</strong> / <strong class="text-slate-600 dark:text-slate-300 font-mono">tkd2026</strong>
+        </p>
+      </form>
 
-    <!-- Backdrop Menú Móvil -->
-    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-30 hidden lg:hidden" onclick="closeMobileMenu()"></div>
-
-    <!-- Navegación Lateral (Sidebar) -->
-    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-navy-900 text-slate-200 flex flex-col justify-between border-r border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0">
-      <div>
-        <!-- Cabecera Marca / Nombre Editable -->
-        <div class="p-5 border-b border-slate-800/90">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center text-white font-black text-lg shadow-lg border border-red-400/30 shrink-0">
-              태권
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5 group">
-                <h1 id="sidebarAcademyName" class="font-bold text-white text-base leading-tight truncate cursor-pointer hover:text-amber-400 transition-colors" onclick="openAcademyNameModal()" title="Haz clic para editar el nombre de la academia">
-                  Academia Ciudad del Niño
-                </h1>
-                <button onclick="openAcademyNameModal()" class="text-slate-400 hover:text-amber-400 p-1 rounded" title="Editar nombre de academia">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-                </button>
-              </div>
-              <p class="text-xs text-amber-400/90 font-medium mt-0.5 tracking-wide uppercase">Control Integral Dojang</p>
-            </div>
+      <!-- Formulario de Registro con Correo Electrónico -->
+      <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="hidden p-6 space-y-3.5">
+        <div id="registerErrorBox" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-semibold text-rose-700 dark:text-rose-300"></div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nombre Completo *</label>
+          <input type="text" id="regName" required placeholder="Ej. Camila Soto" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Correo Electrónico *</label>
+          <input type="email" id="regEmail" required placeholder="Ej. camila@academia.cl" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Contraseña *</label>
+            <input type="password" id="regPassword" required minlength="4" placeholder="Mín. 4 caracteres" class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
           </div>
-          <!-- Indicador de Autoguardado en Tiempo Real -->
-          <div id="autoSaveBadge" class="mt-3 px-2.5 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-between text-[11px] text-emerald-300">
-            <span class="flex items-center gap-1.5 font-medium">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Rol</label>
+            <select id="regRole" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+              <option value="Instructor">Instructor</option>
+              <option value="Secretaría">Secretaría</option>
+              <option value="Administrador">Administrador</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md shadow-emerald-900/20 transition-colors">
+          Crear Cuenta e Ingresar
+        </button>
+        <div class="text-center pt-1">
+          <button type="button" onclick="toggleAuthMode('login')" class="text-xs font-bold text-slate-600 dark:text-slate-300 hover:underline">
+            &larr; Ya tengo cuenta, volver a Iniciar Sesión
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contenedor Principal de la Aplicación (Barra Lateral + Área de Contenido) -->
+  <div id="appShell" class="min-h-screen flex bg-slate-100 dark:bg-navy-950 text-slate-800 dark:text-slate-100">
+    <!-- Fondo oscuro para menú móvil -->
+    <div id="sidebarBackdrop" onclick="closeMobileMenu()" class="fixed inset-0 z-30 bg-slate-950/60 hidden lg:hidden"></div>
+
+    <!-- Barra Lateral (Sidebar) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 shrink-0 bg-navy-900 text-slate-200 flex flex-col justify-between border-r border-slate-800 -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-4 overflow-y-auto flex-1 space-y-4">
+        <!-- Encabezado Academia -->
+        <div class="flex items-center gap-3 pb-3 border-b border-slate-800">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-red-600 to-red-700 flex items-center justify-center text-white font-black text-lg shadow-lg shrink-0">
+            태권
+          </div>
+          <div class="min-w-0">
+            <h1 id="sidebarAcademyName" class="text-sm font-extrabold text-white truncate">Academia Ciudad del Niño</h1>
+            <div class="flex items-center gap-1.5 mt-0.5">
               <span id="autoSaveDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span id="autoSaveText">Sincronización en la nube activa</span>
-            </span>
-            <span id="autoSaveTime" class="text-[10px] text-emerald-400/80 font-mono"></span>
+              <span id="autoSaveText" class="text-[11px] text-slate-400 truncate">Guardado automático</span>
+              <span id="autoSaveTime" class="text-[10px] text-slate-500 font-mono"></span>
+            </div>
           </div>
-          <!-- Sala Compartida en Línea -->
-          <div class="mt-2 p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/80 space-y-1.5">
-            <div class="flex items-center justify-between text-[10px] uppercase tracking-wider font-bold text-slate-400">
-              <span>Sala Compartida En Línea</span>
-              <button type="button" onclick="openCloudRoomModal()" class="text-amber-400 hover:text-amber-300 underline">Cambiar / Unirse</button>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <span id="currentRoomCodeDisplay" class="font-mono text-xs font-extrabold text-white truncate">dojang-principal</span>
-              <button type="button" onclick="copyCloudRoomCode()" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[10px] font-bold text-slate-200 shrink-0" title="Copiar código para compartir">
-                Copiar
-              </button>
-            </div>
+        </div>
+
+        <!-- Sala Compartida en Línea -->
+        <div class="p-3 rounded-xl bg-navy-950/80 border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <span>Sala Compartida En Línea</span>
+            <button type="button" onclick="copyCloudRoomCode()" class="text-emerald-400 hover:underline">Copiar</button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="currentRoomCodeDisplay" class="text-xs font-mono font-bold text-white truncate">dojang-principal</span>
+            <button type="button" onclick="openCloudRoomModal()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200">Cambiar / Unirse</button>
           </div>
         </div>
 
         <!-- Menú de Navegación -->
-        <nav class="p-3.5 space-y-1 overflow-y-auto max-h-[calc(100vh-285px)]">
-          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-red-600 text-white shadow-md shadow-red-950/50">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-              <span>Dashboard General</span>
-            </span>
+        <nav class="space-y-1">
+          <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-red-600 text-white shadow-md shadow-red-950/50">
+            <span>Resumen General</span>
           </button>
-
-          <button onclick="switchTab('students')" data-tab="students" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              <span>Alumnos y Progresión</span>
-            </span>
+          <button type="button" data-tab="students" onclick="switchTab('students')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+            <span>Alumnos y Progresión</span>
             <span class="flex items-center gap-1">
-              <span id="navBadgeStudents" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-slate-800 text-slate-300">0</span>
-              <span id="navBadgeMorosos" class="hidden px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-rose-600 text-white" title="Alumnos por vencer o morosos">0</span>
+              <span id="navBadgeStudents" class="px-2 py-0.5 rounded-full bg-slate-800 text-[11px] font-bold">0</span>
+              <span id="navBadgeMorosos" class="hidden px-2 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold">0</span>
             </span>
           </button>
-
-          <button onclick="switchTab('finance')" data-tab="finance" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span>Finanzas (CLP)</span>
-            </span>
+          <button type="button" data-tab="finance" onclick="switchTab('finance')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+            <span>Libro de Caja y Finanzas</span>
           </button>
-
-          <button onclick="switchTab('payments-sheet')" data-tab="payments-sheet" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span>Planilla de Pagos</span>
-            </span>
-            <span id="navBadgePaymentsCount" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-slate-800 text-emerald-400">0</span>
+          <button type="button" data-tab="payments-sheet" onclick="switchTab('payments-sheet')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+            <span>Planilla de Pagos</span>
+            <span id="navBadgePaymentsCount" class="px-2 py-0.5 rounded-full bg-slate-800 text-[11px] font-bold">0</span>
           </button>
-
-          <button onclick="switchTab('leadership')" data-tab="leadership" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
-              <span>Liderazgo y Competidores</span>
-            </span>
+          <button type="button" data-tab="leadership" onclick="switchTab('leadership')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+            <span>Liderazgo y Competidores</span>
           </button>
-
-          <button onclick="switchTab('reports')" data-tab="reports" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-              <span>Por Reportar</span>
-            </span>
-            <span id="navBadgeReports" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-600/90 text-white">0</span>
+          <button type="button" data-tab="reports" onclick="switchTab('reports')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+            <span>Por Reportar</span>
+            <span id="navBadgeReports" class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[11px] font-bold">0</span>
           </button>
-
-          <button onclick="switchTab('club-exams')" data-tab="club-exams" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-              <span>Exámenes de Club</span>
-            </span>
-            <span id="navBadgeClubExams" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-slate-800 text-amber-400">0</span>
+          <button type="button" data-tab="club-exams" onclick="switchTab('club-exams')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+            <span>Exámenes de Club</span>
+            <span id="navBadgeClubExams" class="px-2 py-0.5 rounded-full bg-slate-800 text-[11px] font-bold">0</span>
           </button>
-
-          <button onclick="switchTab('black-belt-partials')" data-tab="black-belt-partials" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-              <span>Parciales (Cint. Negros)</span>
-            </span>
-            <span id="navBadgePartials" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-slate-800 text-amber-400">0</span>
+          <button type="button" data-tab="black-belt-partials" onclick="switchTab('black-belt-partials')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+            <span>Parciales (Cint. Negros)</span>
+            <span id="navBadgePartials" class="px-2 py-0.5 rounded-full bg-slate-800 text-[11px] font-bold">0</span>
           </button>
-
-          <button onclick="switchTab('catalog')" data-tab="catalog" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
-            <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
-              <span>Precios y Costos</span>
-            </span>
-            <span id="navBadgeCatalog" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-slate-800 text-slate-300">0</span>
+          <button type="button" data-tab="catalog" onclick="switchTab('catalog')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+            <span>Precios y Costos</span>
+            <span id="navBadgeCatalog" class="px-2 py-0.5 rounded-full bg-slate-800 text-[11px] font-bold">0</span>
           </button>
         </nav>
+
+        <!-- Acciones Rápidas -->
+        <div class="pt-3 border-t border-slate-800 space-y-2">
+          <button type="button" onclick="openPaymentModal()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">+ Registrar Pago</button>
+          <button type="button" onclick="openExpenseModal()" class="w-full py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm">- Registrar Egreso</button>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="exportBackupJSON()" class="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200">Exportar JSON</button>
+            <label class="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 text-center cursor-pointer">
+              Importar JSON
+              <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+            </label>
+          </div>
+          <button type="button" onclick="triggerPwaInstall()" class="w-full py-2 px-3 rounded-xl bg-slate-800/70 hover:bg-slate-700 text-[11px] font-semibold text-slate-300">Instalar App en Escritorio</button>
+        </div>
       </div>
 
-      <!-- Pie Sidebar: Instalación App, Respaldo y Modo Oscuro -->
-      <div class="p-3.5 border-t border-slate-800 space-y-2 bg-navy-950/60">
-        <button onclick="triggerPwaInstall()" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-          <span>Instalar App en Escritorio</span>
-        </button>
-
-        <div class="grid grid-cols-2 gap-1.5">
-          <button onclick="exportBackupJSON()" class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 transition-colors">
-            Exportar JSON
-          </button>
-          <label class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 transition-colors text-center cursor-pointer">
-            Importar JSON
-            <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
-          </label>
+      <!-- Pie de Barra Lateral: Usuario Activo, Usuarios, Modo Oscuro, Salir -->
+      <div class="p-4 border-t border-slate-800 bg-navy-950/60 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p id="currentSessionUserName" class="text-xs font-bold text-white truncate">Usuario</p>
+            <p id="currentSessionUserRole" class="text-[10px] text-slate-400 truncate">Administrador</p>
+          </div>
+          <button type="button" onclick="toggleDarkMode()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold" title="Cambiar tema">Tema</button>
         </div>
-
-        <div class="flex items-center justify-between pt-1">
-          <button onclick="toggleDarkMode()" class="text-[11px] font-semibold text-slate-400 hover:text-amber-400 transition-colors">
-            🌓 Modo Claro / Oscuro
-          </button>
-          <button onclick="confirmResetDemoData()" class="text-[11px] text-slate-500 hover:text-rose-400 transition-colors">
-            Restaurar demo
-          </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="openUsersModal()" class="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200">Usuarios</button>
+          <button type="button" onclick="handleLogout()" class="py-2 px-2 rounded-xl bg-rose-900/60 hover:bg-rose-800 text-[11px] font-bold text-rose-100">Salir</button>
         </div>
       </div>
     </aside>
 
-    <!-- Área Principal de Contenido -->
-    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
-
-      <!-- =========================================================
-           MÓDULO 1: DASHBOARD GENERAL
-      ========================================================= -->
-      <section id="tab-dashboard" class="tab-content space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Panel Ejecutivo del Dojang</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Resumen operativo, progresión técnica y flujo financiero en tiempo real.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="openPaymentModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-colors">
-              <span>+ Registrar Pago</span>
-            </button>
-            <button onclick="openStudentModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-sm transition-colors">
-              <span>+ Matricular Alumno</span>
-            </button>
-          </div>
+    <!-- Área Principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Barra Superior Móvil -->
+      <header class="lg:hidden sticky top-0 z-20 bg-navy-900 text-white px-4 py-3 flex items-center justify-between shadow-md">
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="mobileMenuBtn" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white">☰</button>
+          <span id="mobileAcademyName" class="text-sm font-extrabold truncate">Academia Ciudad del Niño</span>
         </div>
+        <button type="button" onclick="openPaymentModal()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-xs font-bold">+ Pago</button>
+      </header>
 
-        <!-- Tarjetas KPI Principales -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Alumnos Activos</span>
-            <p id="kpiTotalStudents" class="text-3xl font-black text-slate-900 dark:text-white mt-1.5">0</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Matrícula vigente en tatami</p>
-          </div>
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-500">Ingresos Netos Totales</span>
-            <p id="kpiMonthlyIncome" class="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1.5">$0</p>
-            <p id="kpiNetBalance" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Balance neto: $0</p>
-          </div>
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-500">Mensualidades Pendientes</span>
-            <p id="kpiPendingPayments" class="text-3xl font-black text-amber-600 dark:text-amber-400 mt-1.5">0</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Por vencer o en mora</p>
-          </div>
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs">
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-500">Sincronización Nube</span>
-            <p class="text-base font-extrabold text-slate-900 dark:text-white mt-2">En Línea Multi-Usuario</p>
-            <button onclick="openCloudRoomModal()" class="mt-1.5 text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline">Configurar sala compartida &rarr;</button>
-          </div>
-        </div>
-
-        <!-- Gráficos Analíticos -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div class="lg:col-span-2 bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-4">Flujo Financiero (Últimos 6 Meses)</h3>
-            <div class="h-60">
-              <canvas id="financeChart"></canvas>
-            </div>
-          </div>
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-2">Distribución por Edad</h3>
-            <div class="h-44">
-              <canvas id="ageGroupChart"></canvas>
-            </div>
-            <div id="ageLegendSummary" class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-center"></div>
-          </div>
-        </div>
-
-        <!-- Gráfico de Grupos de Entrenamiento -->
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Alumnos por Grupo de Entrenamiento y Programas Especiales</h3>
-            <span id="trainingGroupsTotalTag" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0 alumnos</span>
-          </div>
-          <div class="h-56">
-            <canvas id="trainingGroupsChart"></canvas>
-          </div>
-        </div>
-
-        <!-- Listas Rápidas: Candidatos a Examen y Alertas de Mensualidad -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Progresión Técnica y Próximos Grados</h3>
-              <button onclick="switchTab('students')" class="text-xs font-bold text-red-600 hover:underline">Ver todos</button>
-            </div>
-            <div id="dashboardExamList" class="space-y-2.5"></div>
-          </div>
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Alertas de Mensualidad</h3>
-              <button onclick="switchTab('students')" class="text-xs font-bold text-amber-600 hover:underline">Gestionar</button>
-            </div>
-            <div id="dashboardAlertsList" class="space-y-2.5"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           MÓDULO 2: ALUMNOS Y PROGRESIÓN
-      ========================================================= -->
-      <section id="tab-students" class="tab-content hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Alumnos y Progresión Técnica</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Gestión de fichas, cinturones por grupo de edad, programas especiales y mensualidades.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="openBulkImportModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold shadow-sm transition-colors">
-              <span>Importar Excel Alumnos</span>
-            </button>
-            <button onclick="openStudentModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-sm transition-colors">
-              <span>+ Nuevo Alumno</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <input type="text" id="studentSearchInput" oninput="renderStudents()" placeholder="Buscar por nombre, RUT o cinturón..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
-          <select id="studentActiveFilter" onchange="renderStudents()" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
-            <option value="Activo" selected>Solo Alumnos Activos</option>
-            <option value="Inactivo">Solo Inactivos</option>
-            <option value="ALL">Todos (Activos e Inactivos)</option>
-          </select>
-          <select id="studentGroupFilter" onchange="renderStudents()" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
-            <option value="ALL">Todos los grupos</option>
-            <option value="3-6">Grupo Tigers (3–6 años)</option>
-            <option value="7-12">Grupo For Kids (7–12 años)</option>
-            <option value="13+">Grupo Adultos (13+ años)</option>
-            <option value="red-blacks">Grupo Rojo Negros</option>
-            <option value="black-belts">Grupo Cinturones Negros</option>
-            <option value="LEADERSHIP">★ Grupo Leadership</option>
-            <option value="LEGACY">★ Grupo Legacy</option>
-            <option value="INSTRUCTOR">★ Grupo Instructor</option>
-          </select>
-          <select id="studentPaymentFilter" onchange="renderStudents()" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
-            <option value="ALL">Todos los estados de pago</option>
-            <option value="Al día">Al día</option>
-            <option value="Por vencer">Por vencer</option>
-            <option value="Moroso">Moroso</option>
-          </select>
-        </div>
-
-        <div id="studentsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
-      </section>
-
-      <!-- =========================================================
-           MÓDULO 3: FINANZAS Y CONCILIACIÓN INTEGRAL (CLP)
-      ========================================================= -->
-      <section id="tab-finance" class="tab-content hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Finanzas, Libro de Caja y Conciliación (CLP)</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Control de ingresos netos, egresos operativos, cuadre de costos de exámenes/productos e inventario.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="openExpenseModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition-colors">
-              <span>- Registrar Egreso</span>
-            </button>
-            <button onclick="openPaymentModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-colors">
-              <span>+ Registrar Ingreso</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Resumen Caja -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
-            <span class="text-xs font-bold uppercase text-emerald-500">Total Ingresos Netos</span>
-            <p id="finTotalIncome" class="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">$0</p>
-          </div>
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
-            <span class="text-xs font-bold uppercase text-rose-500">Total Egresos</span>
-            <p id="finTotalExpense" class="text-2xl font-black text-rose-600 dark:text-rose-400 mt-1">$0</p>
-          </div>
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
-            <span class="text-xs font-bold uppercase text-sky-500">Saldo Neto en Caja</span>
-            <p id="finNetBalance" class="text-2xl font-black text-slate-900 dark:text-white mt-1">$0</p>
-          </div>
-        </div>
-
-        <!-- Panel de Conciliación Integral -->
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+      <main class="flex-1 p-4 md:p-6 space-y-6 max-w-full overflow-x-hidden">
+        <!-- TAB 1: DASHBOARD -->
+        <section id="tab-dashboard" class="tab-content space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Conciliación Integral de Caja, Costos e Inventario</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Verificación cruzada automática entre ingresos, impuestos, reportes a casa central y stock.</p>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Resumen General</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Estado actual de alumnos, ingresos, egresos y reportes pendientes.</p>
             </div>
-            <span id="finReconcileGlobalBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700">✓ Caja y Costos Cuadrados</span>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-            <!-- Cuadre Global -->
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-2">
-              <h4 class="font-extrabold text-slate-800 dark:text-slate-200 uppercase text-[11px]">1. Cuadre Global de Flujo</h4>
-              <div class="flex justify-between"><span>Ingresos Brutos:</span><strong id="recGrossIncome">$0</strong></div>
-              <div class="flex justify-between text-rose-600"><span>IVA (19%) y Comisiones Tarjeta:</span><strong id="recTaxesAndFees">-$0</strong></div>
-              <div class="flex justify-between text-emerald-600"><span>Ingresos Netos a Caja:</span><strong id="recNetIncome">$0</strong></div>
-              <div class="flex justify-between text-rose-600"><span>Egresos Operativos Registrados:</span><strong id="recOperatingExpenses">-$0</strong></div>
-              <div class="flex justify-between text-amber-600"><span>Reportes Rendidos (Referencia):</span><strong id="recPaidReports">-$0</strong></div>
-              <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between text-sm font-black">
-                <span>Resultado Neto Caja:</span><span id="recFinalResult">$0</span>
-              </div>
-            </div>
-
-            <!-- Cuadre Costos vs Reportes -->
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-2">
-              <div class="flex items-center justify-between">
-                <h4 class="font-extrabold text-slate-800 dark:text-slate-200 uppercase text-[11px]">2. Costos de Venta vs. Reportes / Egresos</h4>
-                <span id="recExamStatusPill" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-700">✓ Conciliado</span>
-              </div>
-              <div class="flex justify-between"><span>Costo Exámenes (<span id="recExamCount">0</span>):</span><strong id="recExamCostSubtotal">$0</strong></div>
-              <div class="flex justify-between"><span>Costo Torneos / Productos (<span id="recOtherCostCount">0</span>):</span><strong id="recOtherCostSubtotal">$0</strong></div>
-              <div class="flex justify-between font-bold"><span>Total Costos Generados:</span><strong id="recExpectedExamReports">$0</strong></div>
-              <div class="flex justify-between text-amber-600"><span>En "Por Reportar" Pendiente (<span id="recReportCount">0</span>):</span><strong id="recPendingReportsVal">$0</strong></div>
-              <div class="flex justify-between text-sky-600"><span>Respaldado en Egresos de Caja:</span><strong id="recRegisteredReports">$0</strong></div>
-              <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center">
-                <span class="font-bold">Diferencia sin respaldar:</span>
-                <span id="recExamDifference" class="text-base font-black text-emerald-600">$0</span>
-              </div>
-              <div id="recMissingReportsAlert" class="hidden pt-2 space-y-1.5">
-                <p id="recMissingReportsText" class="text-[11px] text-rose-600 font-semibold"></p>
-                <div id="recMissingReportsActions"></div>
-              </div>
-            </div>
-
-            <!-- Cuadre por Métodos de Pago -->
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-2 overflow-x-auto">
-              <div class="flex items-center justify-between">
-                <h4 class="font-extrabold text-slate-800 dark:text-slate-200 uppercase text-[11px]">3. Cuadre por Método de Pago</h4>
-                <span id="recPaymentVerifiedTag" class="text-[10px] font-bold text-slate-400">0 / 0</span>
-              </div>
-              <table class="w-full text-left text-[11px]">
-                <thead class="text-slate-400 border-b border-slate-200 dark:border-slate-800">
-                  <tr>
-                    <th class="py-1">Método</th>
-                    <th class="py-1 text-center">Cant.</th>
-                    <th class="py-1 text-right">Bruto</th>
-                    <th class="py-1 text-right">Neto</th>
-                    <th class="py-1 text-right">Cuadrado</th>
-                  </tr>
-                </thead>
-                <tbody id="recPaymentMethodsBody" class="divide-y divide-slate-200/50 dark:divide-slate-800/50"></tbody>
-              </table>
-            </div>
-
-            <!-- Cuadre de Stock e Inventario -->
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-2">
-              <h4 class="font-extrabold text-slate-800 dark:text-slate-200 uppercase text-[11px]">4. Valorización de Stock e Inventario</h4>
-              <div class="flex justify-between"><span>Unidades en Inventario:</span><strong id="recStockUnits">0 un.</strong></div>
-              <div class="flex justify-between"><span>Valorización a Costo:</span><strong id="recStockCostValue">$0</strong></div>
-              <div class="flex justify-between"><span>Valorización a Precio Venta:</span><strong id="recStockSaleValue">$0</strong></div>
-              <div class="flex justify-between text-emerald-600"><span>Margen Potencial en Stock:</span><strong id="recStockPotentialMargin">$0</strong></div>
-              <p id="recLowStockWarning" class="pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500"></p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openPaymentModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ Registrar Pago</button>
+              <button type="button" onclick="openExpenseModal()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">- Registrar Egreso</button>
             </div>
           </div>
-        </div>
 
-        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
-          <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Movimientos de Caja (Con Verificación de Cuadre)</h3>
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="finReconciledFilter" onchange="renderFinance()" class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-xs font-semibold">
-                <option value="ALL">Todos los cuadres</option>
-                <option value="PENDING">Pendientes por cuadrar</option>
-                <option value="RECONCILED">Solo cuadrados (✓)</option>
-              </select>
-              <select id="finTypeFilter" onchange="renderFinance()" class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-xs font-semibold">
-                <option value="ALL">Todos los movimientos</option>
-                <option value="Ingreso">Solo Ingresos</option>
-                <option value="Egreso">Solo Egresos</option>
-              </select>
+          <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+              <span class="text-[11px] font-bold uppercase text-slate-500">Alumnos Activos</span>
+              <p id="dashActiveStudents" class="text-2xl font-black text-slate-900 dark:text-white mt-1">0</p>
+            </div>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+              <span class="text-[11px] font-bold uppercase text-rose-500">Por Vencer / Morosos</span>
+              <p id="dashMorososCount" class="text-2xl font-black text-rose-600 dark:text-rose-400 mt-1">0</p>
+            </div>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+              <span class="text-[11px] font-bold uppercase text-emerald-500">Ingresos Netos</span>
+              <p id="dashTotalIncome" class="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-1">$0</p>
+            </div>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+              <span class="text-[11px] font-bold uppercase text-rose-500">Egresos</span>
+              <p id="dashTotalExpense" class="text-xl font-black text-rose-600 dark:text-rose-400 mt-1">$0</p>
+            </div>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+              <span class="text-[11px] font-bold uppercase text-sky-500">Balance Neto</span>
+              <p id="dashNetBalance" class="text-xl font-black text-sky-600 dark:text-sky-400 mt-1">$0</p>
+            </div>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+              <span class="text-[11px] font-bold uppercase text-amber-500">Por Reportar</span>
+              <p id="dashPendingReports" class="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1">0</p>
             </div>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-slate-50 dark:bg-navy-950 font-bold uppercase text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Balance Financiero (CLP)</h3>
+              <div class="h-64 relative"><canvas id="financeChart"></canvas></div>
+            </div>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Distribución por Grupos</h3>
+              <div class="h-64 relative"><canvas id="trainingGroupsChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: ALUMNOS -->
+        <section id="tab-students" class="tab-content hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Alumnos y Progresión</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Control de nómina, cinturones y estado de mensualidades.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openModal('bulkImportModal')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">Importar Excel</button>
+              <button type="button" onclick="openPaymentModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ Registrar Pago</button>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead class="bg-slate-50 dark:bg-navy-950 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200 dark:border-slate-800">
                 <tr>
-                  <th class="py-3 px-4">Fecha</th>
-                  <th class="py-3 px-4">Tipo</th>
-                  <th class="py-3 px-4">Concepto</th>
-                  <th class="py-3 px-4">Alumno / Detalle</th>
-                  <th class="py-3 px-4">Cód. Comprobante</th>
-                  <th class="py-3 px-4 text-right">Monto Venta (Bruto)</th>
-                  <th class="py-3 px-4 text-right">Monto Neto</th>
-                  <th class="py-3 px-4 text-center">Cuadre</th>
+                  <th class="py-3 px-4">Alumno</th>
+                  <th class="py-3 px-4">RUT</th>
+                  <th class="py-3 px-4">Grupo</th>
+                  <th class="py-3 px-4">Cinturón</th>
+                  <th class="py-3 px-4">Mensualidad</th>
+                  <th class="py-3 px-4">Estado</th>
                   <th class="py-3 px-4 text-right">Acciones</th>
                 </tr>
               </thead>
-              <tbody id="financeTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+              <tbody id="studentsTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
             </table>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- =========================================================
-           MÓDULO 4: PLANILLA DE PAGOS
-      ========================================================= -->
-      <section id="tab-payments-sheet" class="tab-content hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Planilla Horizontal de Pagos</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Detalle completo de ingresos, costos de venta, IVA, comisiones y exportación Excel.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="exportPaymentsCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold shadow-sm transition-colors">
-              <span>Exportar CSV / Excel</span>
-            </button>
-            <button onclick="openPaymentModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-colors">
-              <span>+ Nuevo Pago</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input type="text" id="paySheetSearchInput" oninput="renderPaymentsSheet()" placeholder="Buscar alumno, RUT, comprobante o detalle..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-          <select id="paySheetCategoryFilter" onchange="renderPaymentsSheet()" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-            <option value="ALL">Todos los conceptos</option>
-            <option value="Mensualidad">Mensualidad</option>
-            <option value="Examen de club">Examen de club</option>
-            <option value="Examen especiales">Examen especiales</option>
-            <option value="Productos">Productos</option>
-            <option value="Campamento">Campamento</option>
-            <option value="Clases especiales">Clases especiales</option>
-            <option value="Seminarios">Seminarios</option>
-            <option value="Torneo">Torneo</option>
-            <option value="Varios">Varios</option>
-          </select>
-          <select id="paySheetGroupFilter" onchange="renderPaymentsSheet()" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-            <option value="ALL">Todos los grupos</option>
-            <option value="3-6">Grupo Tigers (3–6 años)</option>
-            <option value="7-12">Grupo For Kids (7–12 años)</option>
-            <option value="13+">Grupo Adultos (13+ años)</option>
-            <option value="red-blacks">Grupo Rojo Negros</option>
-            <option value="black-belts">Grupo Cinturones Negros</option>
-          </select>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead class="bg-slate-50 dark:bg-navy-950 font-bold uppercase text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
-              <tr>
-                <th class="py-3 px-3">Fecha</th>
-                <th class="py-3 px-3">Alumno</th>
-                <th class="py-3 px-3">RUT</th>
-                <th class="py-3 px-3">Grupo</th>
-                <th class="py-3 px-3">Concepto</th>
-                <th class="py-3 px-3">Detalle</th>
-                <th class="py-3 px-3">Método</th>
-                <th class="py-3 px-3">Cód. Comprobante</th>
-                <th class="py-3 px-3 text-right">Monto Bruto</th>
-                <th class="py-3 px-3 text-right">Costo Venta</th>
-                <th class="py-3 px-3 text-right">Monto Neto</th>
-                <th class="py-3 px-3 text-right">Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="paymentsSheetBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-            <tfoot id="paymentsSheetFooter" class="bg-slate-50 dark:bg-navy-950 font-bold border-t border-slate-200 dark:border-slate-800"></tfoot>
-          </table>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           MÓDULO 5: LIDERAZGO Y COMPETIDORES
-      ========================================================= -->
-      <section id="tab-leadership" class="tab-content hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Equipo de Liderazgo y Competidores</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Seguimiento de collares Leadership, Legacy, Instructor, jueces y metas competitivas.</p>
-          </div>
-          <button onclick="openLeaderModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-sm transition-colors">
-            <span>+ Agregar Integrante</span>
-          </button>
-        </div>
-
-        <div id="leadershipGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
-      </section>
-
-      <!-- =========================================================
-           MÓDULO 6: POR REPORTAR A LA ORGANIZACIÓN
-      ========================================================= -->
-      <section id="tab-reports" class="tab-content hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Por Reportar a la Organización</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Control de exámenes, torneos y campamentos pendientes de rendición individual o grupal.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="exportReportsCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold shadow-sm transition-colors">
-              <span>Exportar CSV</span>
-            </button>
-            <button onclick="openReportModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-sm transition-colors">
-              <span>+ Nuevo Reporte</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <input type="text" id="reportSearchInput" oninput="renderReports()" placeholder="Buscar por alumno o detalle..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
-          <select id="reportStudentFilter" onchange="renderReports()" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
-            <option value="ALL">Todos los alumnos</option>
-          </select>
-          <select id="reportConceptFilter" onchange="renderReports()" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
-            <option value="ALL">Todos los conceptos</option>
-            <option value="EXAMEN">Exámenes</option>
-            <option value="TORNEO">Torneos</option>
-            <option value="CAMPAMENTO">Campamentos</option>
-            <option value="MENSUALIDAD">Mensualidades</option>
-          </select>
-          <select id="reportStatusFilter" onchange="renderReports()" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm font-semibold focus:ring-2 focus:ring-red-500 focus:outline-none">
-            <option value="ALL">Todos los estados</option>
-            <option value="Por reportar">Por reportar (Pendientes)</option>
-            <option value="Reportado">Reportado</option>
-          </select>
-          <button type="button" onclick="resetReportFilters()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors">
-            Limpiar filtros
-          </button>
-        </div>
-
-        <!-- Barra de Selección Grupal para Rendir Varios Alumnos a la Vez -->
-        <div id="reportsBulkActionBar" class="hidden bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/70 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
-          <div class="flex items-center gap-3">
-            <span id="reportsSelectedCountBadge" class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-amber-600 text-white text-xs font-extrabold">
-              0 seleccionados
-            </span>
-            <div class="text-xs">
-              <span class="text-slate-600 dark:text-slate-300 font-medium">Total acumulado a reportar en grupo:</span>
-              <span id="reportsSelectedTotalAmount" class="text-base font-black text-amber-700 dark:text-amber-300 ml-1">$0</span>
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="clearReportSelection()" class="px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100">
-              Deseleccionar
-            </button>
-            <button type="button" onclick="markSelectedReportsAsReported(false)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-colors">
-              ✓ Marcar Grupo como Reportado
-            </button>
-            <button type="button" onclick="markSelectedReportsAsReported(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors">
-              ✓ Reportar Grupo + Registrar Egreso en Caja
-            </button>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead class="bg-slate-50 dark:bg-navy-950 font-bold uppercase text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
-              <tr>
-                <th class="py-3 px-4 w-10 text-center">
-                  <input type="checkbox" id="reportSelectAllCheckbox" onchange="toggleSelectAllVisibleReports(this.checked)" title="Seleccionar / deseleccionar todos los visibles" class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500 cursor-pointer" />
-                </th>
-                <th class="py-3 px-3">#</th>
-                <th class="py-3 px-4">Alumno</th>
-                <th class="py-3 px-4">Detalle</th>
-                <th class="py-3 px-4 text-right">Valor a Reportar</th>
-                <th class="py-3 px-4">Fecha</th>
-                <th class="py-3 px-4">Estado</th>
-                <th class="py-3 px-4 text-right">Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="reportsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-            <tfoot id="reportsTableFooter" class="bg-slate-50 dark:bg-navy-950 font-bold border-t border-slate-200 dark:border-slate-800"></tfoot>
-          </table>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           MÓDULO 6B: HISTORIAL EXÁMENES DE CLUB
-      ========================================================= -->
-      <section id="tab-club-exams" class="tab-content hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Historial de Exámenes de Club</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Registro automático de todos los exámenes reportados por alumno, grados alcanzados y utilidad neta.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="openClubExamsImportModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-              <span>Importar Excel / CSV</span>
-            </button>
-            <button onclick="exportClubExamsCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold shadow-sm transition-colors">
-              <span>Exportar CSV / Excel</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- KPIs Resumen Exámenes de Club -->
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800">
-            <span class="text-[11px] font-bold uppercase text-slate-400">Exámenes Reportados</span>
-            <p id="clubExamKpiCount" class="text-2xl font-black text-slate-900 dark:text-white mt-1">0</p>
-          </div>
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800">
-            <span class="text-[11px] font-bold uppercase text-sky-500">Total Cobrado Exámenes</span>
-            <p id="clubExamKpiCharged" class="text-xl font-black text-sky-600 dark:text-sky-400 mt-1">$0</p>
-          </div>
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800">
-            <span class="text-[11px] font-bold uppercase text-amber-500">Total Reportado Central</span>
-            <p id="clubExamKpiReported" class="text-xl font-black text-amber-600 dark:text-amber-400 mt-1">$0</p>
-          </div>
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800">
-            <span class="text-[11px] font-bold uppercase text-emerald-500">Utilidad Total Exámenes</span>
-            <p id="clubExamKpiProfit" class="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-1">$0</p>
-          </div>
-        </div>
-
-        <!-- Filtros de Exámenes de Club -->
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-4 gap-3">
-          <div class="relative">
-            <input type="text" id="clubExamSearchInput" autocomplete="off" oninput="onClubExamSearchInput()" onfocus="onClubExamSearchInput()" placeholder="Escribir nombre o RUT del alumno..." class="w-full px-3.5 py-2 pr-8 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
-            <button type="button" id="clearClubExamSearchBtn" onclick="clearClubExamSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white text-xs font-bold" title="Limpiar búsqueda">✕</button>
-            <!-- Desplegable de sugerencias de nombres coincidentes -->
-            <div id="clubExamSuggestionsBox" class="hidden absolute left-0 right-0 mt-1.5 z-30 bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-60 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"></div>
-          </div>
-          <select id="clubExamStudentFilter" onchange="onClubExamStudentDropdownChange()" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
-            <option value="ALL">Todos los alumnos</option>
-          </select>
-          <select id="clubExamGroupFilter" onchange="renderClubExams()" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
-            <option value="ALL">Todos los grupos de entrenamiento</option>
-            <option value="Grupo Tigers (3–6 años)">Grupo Tigers (3–6 años)</option>
-            <option value="Grupo For Kids (7–12 años)">Grupo For Kids (7–12 años)</option>
-            <option value="Grupo Adultos (13+ años)">Grupo Adultos (13+ años)</option>
-            <option value="Grupo Rojo Negros">Grupo Rojo Negros</option>
-            <option value="Grupo Cinturones Negros">Grupo Cinturones Negros</option>
-          </select>
-          <button type="button" onclick="resetClubExamFilters()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors">
-            Limpiar filtros
-          </button>
-        </div>
-
-        <!-- Tabla de Exámenes de Club -->
-        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead class="bg-slate-50 dark:bg-navy-950 font-bold uppercase text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
-              <tr>
-                <th class="py-3 px-3">#</th>
-                <th class="py-3 px-3">RUT</th>
-                <th class="py-3 px-3">Nombre del Alumno</th>
-                <th class="py-3 px-3">Grupo de Entrenamiento</th>
-                <th class="py-3 px-3">Fecha Examen</th>
-                <th class="py-3 px-3">Grado Actual</th>
-                <th class="py-3 px-3">Nuevo Grado</th>
-                <th class="py-3 px-3 text-right">Valor Cobro Examen</th>
-                <th class="py-3 px-3 text-right">Lo que se Reportó</th>
-                <th class="py-3 px-3 text-right">Utilidad</th>
-                <th class="py-3 px-3 text-right">Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="clubExamsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-            <tfoot id="clubExamsTableFooter" class="bg-slate-50 dark:bg-navy-950 font-bold border-t border-slate-200 dark:border-slate-800"></tfoot>
-        </table>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           MÓDULO 6C: PARCIALES DE CINTURONES NEGROS (CONTROL)
-      ========================================================= -->
-      <section id="tab-black-belt-partials" class="tab-content hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Exámenes Parciales — Cinturones Negros</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Control técnico de exámenes parciales de cinturones negros, grados, N° Bekho y N° ATA.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="exportPartialsCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold shadow-sm transition-colors">
-              <span>Exportar CSV / Excel</span>
-            </button>
-            <button onclick="openPartialModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-sm transition-colors">
-              <span>+ Registrar Parcial</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Filtros de Parciales -->
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-4 gap-3">
-          <input type="text" id="partialSearchInput" oninput="renderPartials()" placeholder="Buscar por RUT, nombre, apellido, Bekho o ATA..." class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
-          <select id="partialProgramFilter" onchange="renderPartials()" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
-            <option value="ALL">Todos los programas</option>
-            <option value="TIGERS">TIGERS</option>
-            <option value="TKD For KIDS">TKD For KIDS</option>
-            <option value="TKD ADULTO">TKD ADULTO</option>
-          </select>
-          <button type="button" onclick="resetPartialFilters()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors">
-            Limpiar filtros
-          </button>
-        </div>
-
-        <!-- Tabla de Control de Parciales -->
-        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead class="bg-slate-50 dark:bg-navy-950 font-bold uppercase text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
-              <tr>
-                <th class="py-3 px-3">#</th>
-                <th class="py-3 px-3">RUT</th>
-                <th class="py-3 px-3">Nombre</th>
-                <th class="py-3 px-3">Apellido</th>
-                <th class="py-3 px-3">Fecha Nacimiento</th>
-                <th class="py-3 px-3">Programa Entrenamiento</th>
-                <th class="py-3 px-3">Programa Especial</th>
-                <th class="py-3 px-3">Grado Actual</th>
-                <th class="py-3 px-3">Grado Nuevo</th>
-                <th class="py-3 px-3">N° Bekho</th>
-                <th class="py-3 px-3">N° ATA</th>
-                <th class="py-3 px-3 text-right">Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="partialsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-            <tfoot id="partialsTableFooter" class="bg-slate-50 dark:bg-navy-950 font-bold border-t border-slate-200 dark:border-slate-800"></tfoot>
-          </table>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           MÓDULO 7: PRECIOS Y COSTOS
-      ========================================================= -->
-      <section id="tab-catalog" class="tab-content hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Precios y Costos de Servicios</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Tarifario de exámenes, implementos y eventos con cálculo automático de margen.</p>
-          </div>
-          <button onclick="openCatalogModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-sm transition-colors">
-            <span>+ Agregar Tarifa</span>
-          </button>
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800">
-          <input type="text" id="catalogSearchInput" oninput="renderCatalog()" placeholder="Buscar por concepto o detalle..." class="w-full sm:w-80 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
-        </div>
-
-        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead class="bg-slate-50 dark:bg-navy-950 font-bold uppercase text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
-              <tr>
-                <th class="py-3 px-4">#</th>
-                <th class="py-3 px-4">Concepto</th>
-                <th class="py-3 px-4">Detalle</th>
-                <th class="py-3 px-4 text-center">Stock Disponible</th>
-                <th class="py-3 px-4 text-right">Valor Venta</th>
-                <th class="py-3 px-4 text-right">Costo</th>
-                <th class="py-3 px-4 text-right">Margen</th>
-                <th class="py-3 px-4 text-right">Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="catalogTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-          </table>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <!-- Modal 1: Editar Nombre de la Academia -->
-  <div id="academyNameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
-    <div class="bg-white dark:bg-navy-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Nombre de la Academia</h3>
-        <button onclick="closeModal('academyNameModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white">✕</button>
-      </div>
-      <div class="mt-4 space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nombre del Dojang / Escuela *</label>
-          <input type="text" id="academyNameInput" placeholder="Ej. Academia Ciudad del Niño" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
-        </div>
-        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2.5">
-          <button type="button" onclick="closeModal('academyNameModal')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
-          <button type="button" onclick="saveAcademyName()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white shadow-sm">Guardar Nombre</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 2: Matricular / Editar Alumno -->
-  <div id="studentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4 overflow-y-auto">
-    <div class="bg-white dark:bg-navy-900 rounded-2xl max-w-xl w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl my-8">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-        <h3 id="studentModalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Matricular Nuevo Alumno</h3>
-        <button onclick="closeModal('studentModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white">✕</button>
-      </div>
-      <form id="studentForm" onsubmit="saveStudent(event)" class="mt-4 space-y-4">
-        <input type="hidden" id="stuId" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nombre Completo *</label>
-            <input type="text" id="stuName" required placeholder="Ej. Lucas Morales Contreras" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">RUT *</label>
-            <input type="text" id="stuRut" required placeholder="Ej. 24.312.789-5" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <div class="col-span-2">
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Fecha Nacimiento</label>
-              <input type="date" id="stuBirthDate" onchange="calculateAgeFromBirthDate()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
-            </div>
+        <!-- TAB 3: FINANZAS / LIBRO DE CAJA -->
+        <section id="tab-finance" class="tab-content hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Edad</label>
-              <input type="number" id="stuAge" min="2" max="90" placeholder="8" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Libro de Caja y Finanzas</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Movimientos de ingresos netos y egresos operativos.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openPaymentModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ Registrar Ingreso</button>
+              <button type="button" onclick="openExpenseModal()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">- Registrar Egreso</button>
             </div>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Grupo de Entrenamiento *</label>
-            <select id="stuGroup" onchange="populateBeltSelectByGroup()" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+          <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 dark:bg-navy-950 font-bold uppercase text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th class="py-3 px-4">Fecha</th>
+                  <th class="py-3 px-4">Tipo</th>
+                  <th class="py-3 px-4">Categoría</th>
+                  <th class="py-3 px-4">Detalle / Alumno</th>
+                  <th class="py-3 px-4 text-right">Monto</th>
+                  <th class="py-3 px-4 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="financeTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 4: PLANILLA DE PAGOS -->
+        <section id="tab-payments-sheet" class="tab-content hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Planilla Horizontal de Pagos</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Detalle de ingresos brutos, costos de venta y monto neto.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportPaymentsCSV()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">Exportar CSV</button>
+              <button type="button" onclick="openPaymentModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ Nuevo Pago</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input type="text" id="paySheetSearchInput" oninput="renderPaymentsSheet()" placeholder="Buscar alumno, RUT, comprobante..." class="px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs" />
+            <select id="paySheetCategoryFilter" onchange="renderPaymentsSheet()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs">
+              <option value="ALL">Todos los conceptos</option>
+              <option value="Mensualidad">Mensualidad</option>
+              <option value="Examen de club">Examen de club</option>
+              <option value="Examen especiales">Examen especiales</option>
+              <option value="Torneo">Torneo</option>
+              <option value="Productos">Productos</option>
+              <option value="Campamento">Campamento</option>
+              <option value="Seminarios">Seminarios</option>
+              <option value="Varios">Varios</option>
+            </select>
+            <select id="paySheetGroupFilter" onchange="renderPaymentsSheet()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs">
+              <option value="ALL">Todos los grupos</option>
               <option value="3-6">Grupo Tigers (3–6 años)</option>
-              <option value="7-12" selected>Grupo For Kids (7–12 años)</option>
+              <option value="7-12">Grupo For Kids (7–12 años)</option>
               <option value="13+">Grupo Adultos (13+ años)</option>
               <option value="red-blacks">Grupo Rojo Negros</option>
               <option value="black-belts">Grupo Cinturones Negros</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Cinturón / Grado Actual *</label>
-            <select id="stuBelt" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none"></select>
+          <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 dark:bg-navy-950 font-bold uppercase text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th class="py-3 px-3">Fecha</th>
+                  <th class="py-3 px-3">Alumno</th>
+                  <th class="py-3 px-3">RUT</th>
+                  <th class="py-3 px-3">Grupo</th>
+                  <th class="py-3 px-3">Concepto</th>
+                  <th class="py-3 px-3">Detalle</th>
+                  <th class="py-3 px-3">Método</th>
+                  <th class="py-3 px-3">Comprobante</th>
+                  <th class="py-3 px-3 text-right">Bruto</th>
+                  <th class="py-3 px-3 text-right">Costo</th>
+                  <th class="py-3 px-3 text-right">Neto</th>
+                  <th class="py-3 px-3 text-right">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="paymentsSheetBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+              <tfoot id="paymentsSheetFooter" class="bg-slate-50 dark:bg-navy-950 font-bold text-xs border-t border-slate-200 dark:border-slate-800"></tfoot>
+            </table>
           </div>
-          <div class="sm:col-span-2 p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/60 space-y-2">
-            <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Grupos Especiales Habilitados (Adicionales al Grupo Base)</span>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-              <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-navy-950 border border-slate-200 dark:border-slate-800 text-xs font-semibold cursor-pointer">
-                <input type="checkbox" id="stuIsLeadership" class="rounded text-amber-600 focus:ring-amber-500" />
-                <span>★ Grupo Leadership</span>
-              </label>
-              <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-navy-950 border border-slate-200 dark:border-slate-800 text-xs font-semibold cursor-pointer">
-                <input type="checkbox" id="stuIsLegacy" class="rounded text-sky-600 focus:ring-sky-500" />
-                <span>★ Grupo Legacy</span>
-              </label>
-              <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-navy-950 border border-slate-200 dark:border-slate-800 text-xs font-semibold cursor-pointer">
-                <input type="checkbox" id="stuIsInstructor" class="rounded text-purple-600 focus:ring-purple-500" />
-                <span>★ Grupo Instructor</span>
-              </label>
-              <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-navy-950 border border-red-200 dark:border-red-800/70 text-xs font-bold text-red-700 dark:text-red-300 cursor-pointer">
-                <input type="checkbox" id="stuIsXtrem" onchange="onStudentXtremToggle()" class="rounded text-red-600 focus:ring-red-500" />
-                <span>★ Programa Xtrem (+$20.000)</span>
-              </label>
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Estado del Alumno *</label>
-            <select id="stuActiveStatus" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm font-semibold focus:ring-2 focus:ring-red-500 focus:outline-none">
-              <option value="Activo">Activo</option>
-              <option value="Inactivo">Inactivo</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Estado Mensualidad *</label>
-            <select id="stuPaymentStatus" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
-              <option value="Al día">Al día</option>
-              <option value="Por vencer">Por vencer</option>
-              <option value="Moroso">Moroso</option>
-            </select>
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Valor Mensualidad Acordada (CLP)</label>
-            <input type="number" id="stuMonthlyFee" required min="0" step="1000" value="45000" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
-          </div>
-          <div id="stuAutoPaymentOptions" class="sm:col-span-2 p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 space-y-2.5">
-            <div class="flex items-center gap-2">
-              <input type="checkbox" id="stuAutoCreatePayment" checked class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
-              <label for="stuAutoCreatePayment" class="text-xs font-bold text-emerald-900 dark:text-emerald-200">
-                Registrar pago inicial automáticamente en Libro de Caja y Planilla de Pagos
-              </label>
-            </div>
+        </section>
+
+        <!-- TAB 5: LIDERAZGO -->
+        <section id="tab-leadership" class="tab-content hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Método de Pago Inicial</label>
-              <select id="stuInitialPaymentMethod" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                <option value="Pago con transferencia" selected>Pago con transferencia (0% comisión)</option>
-                <option value="Pago con efectivo">Pago con efectivo (0% comisión)</option>
-                <option value="Pago con tarjeta de debito">Pago con tarjeta de débito (Comisión 2,19%)</option>
-                <option value="Pago con tarjeta de crédito">Pago con tarjeta de crédito (Comisión 2,69%)</option>
-                <option value="Pago con tarjeta de prepago">Pago con tarjeta de prepago (Comisión 2,19%)</option>
-              </select>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Liderazgo y Competidores</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Seguimiento de collar, grado Dan, juez y metas competitivas.</p>
+            </div>
+            <button type="button" onclick="openLeaderModal()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">+ Agregar Integrante</button>
+          </div>
+          <div id="leadershipGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- TAB 6: POR REPORTAR -->
+        <section id="tab-reports" class="tab-content hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Por Reportar a la Organización</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Rendiciones de exámenes, torneos y campamentos.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportReportsCSV()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">Exportar CSV</button>
+              <button type="button" onclick="openReportModal()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">+ Nuevo Reporte</button>
             </div>
           </div>
-        </div>
-        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2.5">
-          <button type="button" onclick="closeModal('studentModal')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white shadow-sm">Guardar Alumno</button>
-        </div>
-      </form>
+          <div id="reportsBulkActionBar" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 font-bold text-amber-800 dark:text-amber-300">
+              <span id="reportsSelectedCountBadge">0 seleccionados</span>
+              <span>• Total: <span id="reportsSelectedTotalAmount">$0</span></span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="markSelectedReportsAsReported(false)" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Marcar Reportados</button>
+              <button type="button" onclick="markSelectedReportsAsReported(true)" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold">Reportar + Crear Egreso</button>
+              <button type="button" onclick="clearReportSelection()" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">Cancelar</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <input type="text" id="reportSearchInput" oninput="renderReports()" placeholder="Buscar alumno o detalle..." class="px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs" />
+            <select id="reportStudentFilter" onchange="renderReports()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs"><option value="ALL">Todos los alumnos</option></select>
+            <select id="reportConceptFilter" onchange="renderReports()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs">
+              <option value="ALL">Todos los conceptos</option>
+              <option value="EXAMEN">Exámenes</option>
+              <option value="TORNEO">Torneos</option>
+              <option value="CAMPAMENTO">Campamentos</option>
+            </select>
+            <select id="reportStatusFilter" onchange="renderReports()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs">
+              <option value="ALL">Todos los estados</option>
+              <option value="Por reportar">Por reportar</option>
+              <option value="Reportado">Reportado</option>
+            </select>
+            <button type="button" onclick="resetReportFilters()" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Limpiar Filtros</button>
+          </div>
+          <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 dark:bg-navy-950 font-bold uppercase text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th class="py-3 px-4 text-center"><input type="checkbox" id="reportSelectAllCheckbox" onchange="toggleSelectAllVisibleReports(this.checked)" class="w-4 h-4 rounded" /></th>
+                  <th class="py-3 px-3">#</th>
+                  <th class="py-3 px-4">Alumno</th>
+                  <th class="py-3 px-4">Detalle</th>
+                  <th class="py-3 px-4 text-right">Valor</th>
+                  <th class="py-3 px-4">Fecha</th>
+                  <th class="py-3 px-4">Estado</th>
+                  <th class="py-3 px-4 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="reportsTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+              <tfoot id="reportsTableFooter" class="bg-slate-50 dark:bg-navy-950 font-bold text-xs border-t border-slate-200 dark:border-slate-800"></tfoot>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 7: EXÁMENES DE CLUB -->
+        <section id="tab-club-exams" class="tab-content hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Historial Exámenes de Club</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Control de grados rendidos, cobros, reportes y utilidades.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openClubExamsImportModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Importar Excel</button>
+              <button type="button" onclick="exportClubExamsCSV()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">Exportar CSV</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800"><span class="text-[10px] font-bold uppercase text-slate-500">Exámenes</span><p id="clubExamKpiCount" class="text-xl font-black mt-1">0</p></div>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800"><span class="text-[10px] font-bold uppercase text-slate-500">Total Cobrado</span><p id="clubExamKpiCharged" class="text-xl font-black mt-1">$0</p></div>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800"><span class="text-[10px] font-bold uppercase text-amber-500">Total Reportado</span><p id="clubExamKpiReported" class="text-xl font-black text-amber-600 mt-1">$0</p></div>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800"><span class="text-[10px] font-bold uppercase text-emerald-500">Utilidad</span><p id="clubExamKpiProfit" class="text-xl font-black text-emerald-600 mt-1">$0</p></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <div class="relative md:col-span-2">
+              <input type="text" id="clubExamSearchInput" oninput="onClubExamSearchInput()" placeholder="Buscar alumno, RUT o cinturón..." class="w-full px-3.5 py-2 pr-8 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs" />
+              <button type="button" id="clearClubExamSearchBtn" onclick="clearClubExamSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">✕</button>
+              <div id="clubExamSuggestionsBox" class="hidden absolute left-0 right-0 top-full mt-1 z-20 bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-56 overflow-y-auto"></div>
+            </div>
+            <select id="clubExamStudentFilter" onchange="onClubExamStudentDropdownChange()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs"><option value="ALL">Todos los alumnos</option></select>
+            <div class="flex gap-2">
+              <select id="clubExamGroupFilter" onchange="renderClubExams()" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs">
+                <option value="ALL">Todos los grupos</option>
+                <option value="Grupo Tigers (3–6 años)">Tigers</option>
+                <option value="Grupo For Kids (7–12 años)">For Kids</option>
+                <option value="Grupo Adultos (13+ años)">Adultos</option>
+              </select>
+              <button type="button" onclick="resetClubExamFilters()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Limpiar</button>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 dark:bg-navy-950 font-bold uppercase text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th class="py-3 px-3">#</th>
+                  <th class="py-3 px-3">RUT</th>
+                  <th class="py-3 px-3">Alumno</th>
+                  <th class="py-3 px-3">Grupo</th>
+                  <th class="py-3 px-3">Fecha</th>
+                  <th class="py-3 px-3">Grado Actual</th>
+                  <th class="py-3 px-3">Nuevo Grado</th>
+                  <th class="py-3 px-3 text-right">Cobro</th>
+                  <th class="py-3 px-3 text-right">Reportado</th>
+                  <th class="py-3 px-3 text-right">Utilidad</th>
+                  <th class="py-3 px-3 text-right">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="clubExamsTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+              <tfoot id="clubExamsTableFooter" class="bg-slate-50 dark:bg-navy-950 font-bold text-xs border-t border-slate-200 dark:border-slate-800"></tfoot>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 8: PARCIALES CINTURONES NEGROS -->
+        <section id="tab-black-belt-partials" class="tab-content hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Parciales (Cinturones Negros)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Control de avances MidTerm, N° Bekho y N° ATA.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportPartialsCSV()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">Exportar CSV</button>
+              <button type="button" onclick="openPartialModal()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">+ Registrar Parcial</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input type="text" id="partialSearchInput" oninput="renderPartials()" placeholder="Buscar RUT, nombre, apellido, Bekho o ATA..." class="px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs" />
+            <select id="partialProgramFilter" onchange="renderPartials()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs">
+              <option value="ALL">Todos los programas</option>
+              <option value="TIGERS">TIGERS</option>
+              <option value="TKD For KIDS">TKD For KIDS</option>
+              <option value="TKD ADULTO">TKD ADULTO</option>
+            </select>
+            <button type="button" onclick="resetPartialFilters()" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Limpiar Filtros</button>
+          </div>
+          <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 dark:bg-navy-950 font-bold uppercase text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th class="py-3 px-3">#</th>
+                  <th class="py-3 px-3">RUT</th>
+                  <th class="py-3 px-3">Nombre</th>
+                  <th class="py-3 px-3">Apellido</th>
+                  <th class="py-3 px-3">Nacimiento</th>
+                  <th class="py-3 px-3">Programa</th>
+                  <th class="py-3 px-3">Especial</th>
+                  <th class="py-3 px-3">Grado Actual</th>
+                  <th class="py-3 px-3">Grado Nuevo</th>
+                  <th class="py-3 px-3">N° Bekho</th>
+                  <th class="py-3 px-3">N° ATA</th>
+                  <th class="py-3 px-3 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="partialsTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+              <tfoot id="partialsTableFooter" class="bg-slate-50 dark:bg-navy-950 font-bold text-xs border-t border-slate-200 dark:border-slate-800"></tfoot>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 9: PRECIOS Y COSTOS -->
+        <section id="tab-catalog" class="tab-content hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Precios, Costos y Stock</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Tarifas de mensualidades, torneos, exámenes y productos.</p>
+            </div>
+            <button type="button" onclick="openCatalogModal()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">+ Agregar Ítem</button>
+          </div>
+          <input type="text" id="catalogSearchInput" oninput="renderCatalog()" placeholder="Buscar por concepto o detalle..." class="w-full sm:w-80 px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs" />
+          <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 dark:bg-navy-950 font-bold uppercase text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th class="py-3 px-4">#</th>
+                  <th class="py-3 px-4">Concepto</th>
+                  <th class="py-3 px-4">Detalle</th>
+                  <th class="py-3 px-4 text-center">Stock</th>
+                  <th class="py-3 px-4 text-right">Venta</th>
+                  <th class="py-3 px-4 text-right">Costo</th>
+                  <th class="py-3 px-4 text-right">Margen</th>
+                  <th class="py-3 px-4 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="catalogTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
     </div>
   </div>
 
@@ -1681,11 +1296,72 @@
   <!-- Contenedor Toast Notificaciones -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
+  <!-- Modal 11: Gestión de Usuarios del Sistema -->
+  <div id="usersModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-navy-900 rounded-2xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl my-8 space-y-5">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Usuarios del Sistema</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Agrega o administra quién puede iniciar sesión en la academia.</p>
+        </div>
+        <button onclick="closeModal('usersModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white">✕</button>
+      </div>
+
+      <!-- Formulario nuevo usuario -->
+      <form onsubmit="saveSystemUser(event)" class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-3">
+        <span class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300">+ Agregar Nuevo Usuario</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Nombre *</label>
+            <input type="text" id="newSysUserName" required placeholder="Ej. Instructor Carlos" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs focus:ring-2 focus:ring-red-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Rol</label>
+            <select id="newSysUserRole" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs focus:ring-2 focus:ring-red-500 focus:outline-none">
+              <option value="Administrador">Administrador</option>
+              <option value="Instructor">Instructor</option>
+              <option value="Secretaría">Secretaría</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Usuario / Correo *</label>
+            <input type="text" id="newSysUserLogin" required placeholder="Ej. carlos@academia.cl" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs focus:ring-2 focus:ring-red-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Contraseña *</label>
+            <input type="password" id="newSysUserPass" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs focus:ring-2 focus:ring-red-500 focus:outline-none" />
+          </div>
+        </div>
+        <div class="flex justify-end pt-1">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm">
+            Guardar Usuario
+          </button>
+        </div>
+      </form>
+
+      <!-- Lista de usuarios -->
+      <div class="space-y-2 max-h-60 overflow-y-auto" id="systemUsersList"></div>
+
+      <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+        <button type="button" onclick="closeModal('usersModal')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Sincronización en la Nube en Tiempo Real + Persistencia IndexedDB para Vercel -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD135uxC7ZkoBLeJ9r6l7XSrxtae8S8RZE",
+      authDomain: "gestion-de-academia.firebaseapp.com",
+      projectId: "gestion-de-academia",
+      storageBucket: "gestion-de-academia.firebasestorage.app",
+      messagingSenderId: "888450457305",
+      appId: "1:888450457305:web:169f0ed8d411f4fe2428c8"
+    };
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'tkd-vercel-app';
     let db = null;
@@ -1905,7 +1581,7 @@
           window.applyRemoteCloudState(JSON.parse(savedStateJson));
         }
 
-        // Conectar Firebase desde entorno o configuración personalizada guardada
+        // Conectar Firebase desde entorno, configuración personalizada guardada o la config oficial incrustada
         if (typeof __firebase_config !== 'undefined') {
           await connectFirebaseWithConfig(JSON.parse(__firebase_config));
         } else {
@@ -1915,7 +1591,9 @@
             if (inp) inp.value = customCfg;
             await connectFirebaseWithConfig(JSON.parse(customCfg));
           } else {
-            updateRoomUI('Guardado automático en navegador', true);
+            const inp = document.getElementById('customFirebaseConfigInput');
+            if (inp) inp.value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+            await connectFirebaseWithConfig(DEFAULT_FIREBASE_CONFIG);
           }
         }
       } catch (err) {
@@ -2144,6 +1822,15 @@
       return {
         academyName: 'Academia Ciudad del Niño',
         darkMode: false,
+        users: [
+          {
+            id: 'usr-admin',
+            name: 'Administrador Principal',
+            username: 'admin@academia.cl',
+            password: 'tkd2026',
+            role: 'Administrador'
+          }
+        ],
         students: [
           {
             id: 'stu-1',
@@ -2310,6 +1997,9 @@
       appState = {
         ...createDefaultState(),
         ...remoteState,
+        users: Array.isArray(remoteState.users) && remoteState.users.length > 0
+          ? remoteState.users
+          : createDefaultState().users,
         students: Array.isArray(remoteState.students) ? remoteState.students : [],
         transactions: Array.isArray(remoteState.transactions) ? remoteState.transactions : [],
         leaders: Array.isArray(remoteState.leaders) ? remoteState.leaders : [],
@@ -2631,953 +2321,338 @@
       const name = appState.academyName || 'Academia Ciudad del Niño';
       const sideEl = document.getElementById('sidebarAcademyName');
       const mobEl = document.getElementById('mobileAcademyName');
+      const loginEl = document.getElementById('loginAcademyName');
       if (sideEl) sideEl.textContent = name;
       if (mobEl) mobEl.textContent = name;
+      if (loginEl) loginEl.textContent = name;
       document.title = `Sistema de Gestión Integral | ${name}`;
     }
 
-    function openAcademyNameModal() {
-      const inp = document.getElementById('academyNameInput');
-      if (inp) inp.value = appState.academyName || '';
-      openModal('academyNameModal');
+    // =========================================================================
+    // AUTENTICACIÓN, INICIO DE SESIÓN Y GESTIÓN DE USUARIOS
+    // =========================================================================
+    const SESSION_STORAGE_KEY = 'tkd_active_session_user_v1';
+
+    function getActiveSessionUser() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_STORAGE_KEY) || localStorage.getItem(SESSION_STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
     }
 
-    function saveAcademyName() {
-      const inp = document.getElementById('academyNameInput');
-      const val = (inp?.value || '').trim();
-      if (!val) {
-        showToast('Ingresa un nombre válido para la academia.', 'warning');
+    function setActiveSessionUser(user) {
+      try {
+        if (user) {
+          const serialized = JSON.stringify({
+            id: user.id,
+            name: user.name,
+            username: user.username,
+            role: user.role
+          });
+          sessionStorage.setItem(SESSION_STORAGE_KEY, serialized);
+          localStorage.setItem(SESSION_STORAGE_KEY, serialized);
+        } else {
+          sessionStorage.removeItem(SESSION_STORAGE_KEY);
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+        }
+      } catch (e) {
+        console.warn('No se pudo actualizar la sesión:', e);
+      }
+    }
+
+    function applySessionUI(sessionUser) {
+      const loginScreen = document.getElementById('loginScreen');
+      const nameEl = document.getElementById('currentSessionUserName');
+      const roleEl = document.getElementById('currentSessionUserRole');
+
+      if (sessionUser) {
+        if (loginScreen) {
+          loginScreen.classList.add('hidden');
+          loginScreen.classList.remove('flex');
+        }
+        if (nameEl) nameEl.textContent = sessionUser.name || sessionUser.username;
+        if (roleEl) roleEl.textContent = sessionUser.role || 'Usuario';
+      } else {
+        if (loginScreen) {
+          loginScreen.classList.remove('hidden');
+          loginScreen.classList.add('flex');
+        }
+        toggleAuthMode('login');
+      }
+    }
+
+    function toggleAuthMode(mode) {
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const loginErr = document.getElementById('loginErrorBox');
+      const regErr = document.getElementById('registerErrorBox');
+
+      if (loginErr) loginErr.classList.add('hidden');
+      if (regErr) regErr.classList.add('hidden');
+
+      if (mode === 'register') {
+        if (loginForm) loginForm.classList.add('hidden');
+        if (registerForm) registerForm.classList.remove('hidden');
+      } else {
+        if (registerForm) registerForm.classList.add('hidden');
+        if (loginForm) loginForm.classList.remove('hidden');
+      }
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const username = (document.getElementById('loginUsername')?.value || '').trim().toLowerCase();
+      const password = document.getElementById('loginPassword')?.value || '';
+      const errBox = document.getElementById('loginErrorBox');
+
+      const users = Array.isArray(appState.users) && appState.users.length > 0
+        ? appState.users
+        : createDefaultState().users;
+
+      const found = users.find(u =>
+        String(u.username || '').trim().toLowerCase() === username &&
+        String(u.password || '') === password
+      );
+
+      if (!found) {
+        if (errBox) {
+          errBox.textContent = 'Usuario o contraseña incorrectos.';
+          errBox.classList.remove('hidden');
+        }
         return;
       }
-      appState.academyName = val;
+
+      if (errBox) errBox.classList.add('hidden');
+      setActiveSessionUser(found);
+      applySessionUI(found);
+      showToast(`Bienvenido/a, ${found.name}`);
+    }
+
+    function handleRegisterSubmit(event) {
+      event.preventDefault();
+      const name = (document.getElementById('regName')?.value || '').trim();
+      const email = (document.getElementById('regEmail')?.value || '').trim().toLowerCase();
+      const password = document.getElementById('regPassword')?.value || '';
+      const role = document.getElementById('regRole')?.value || 'Instructor';
+      const errBox = document.getElementById('registerErrorBox');
+
+      if (!name || !email || password.length < 4) {
+        if (errBox) {
+          errBox.textContent = 'Completa todos los campos (contraseña mínima de 4 caracteres).';
+          errBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (!Array.isArray(appState.users)) appState.users = [];
+      const exists = appState.users.some(u => String(u.username || '').trim().toLowerCase() === email);
+      if (exists) {
+        if (errBox) {
+          errBox.textContent = 'Ya existe un usuario registrado con ese correo electrónico.';
+          errBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const newUser = {
+        id: 'usr-' + Date.now(),
+        name,
+        username: email,
+        password,
+        role
+      };
+      appState.users.push(newUser);
       saveState();
-      renderAcademyName();
-      closeModal('academyNameModal');
-      showToast('Nombre de academia actualizado.');
+
+      if (errBox) errBox.classList.add('hidden');
+      setActiveSessionUser(newUser);
+      applySessionUI(newUser);
+      showToast(`Cuenta creada. ¡Bienvenido/a, ${newUser.name}!`);
+    }
+
+    function handleLogout() {
+      setActiveSessionUser(null);
+      applySessionUI(null);
+      showToast('Sesión cerrada correctamente.');
+    }
+
+    function openUsersModal() {
+      renderSystemUsers();
+      openModal('usersModal');
+    }
+
+    function renderSystemUsers() {
+      const container = document.getElementById('systemUsersList');
+      if (!container) return;
+      const users = Array.isArray(appState.users) ? appState.users : [];
+      if (users.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">No hay usuarios registrados.</p>';
+        return;
+      }
+      container.innerHTML = users.map(u => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-slate-900 dark:text-white truncate">${u.name}</p>
+            <p class="text-[11px] font-mono text-slate-500 truncate">${u.username} • ${u.role}</p>
+          </div>
+          ${u.id === 'usr-admin'
+            ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">Principal</span>'
+            : `<button type="button" onclick="deleteSystemUser('${u.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40">Eliminar</button>`}
+        </div>
+      `).join('');
+    }
+
+    function saveSystemUser(event) {
+      event.preventDefault();
+      const name = (document.getElementById('newSysUserName')?.value || '').trim();
+      const role = document.getElementById('newSysUserRole')?.value || 'Instructor';
+      const username = (document.getElementById('newSysUserLogin')?.value || '').trim().toLowerCase();
+      const password = document.getElementById('newSysUserPass')?.value || '';
+
+      if (!name || !username || password.length < 4) {
+        showToast('Completa todos los campos correctamente.', 'warning');
+        return;
+      }
+      if (!Array.isArray(appState.users)) appState.users = [];
+      if (appState.users.some(u => String(u.username || '').trim().toLowerCase() === username)) {
+        showToast('Ya existe un usuario con ese correo/login.', 'warning');
+        return;
+      }
+
+      appState.users.push({
+        id: 'usr-' + Date.now(),
+        name,
+        username,
+        password,
+        role
+      });
+      saveState();
+      renderSystemUsers();
+      document.getElementById('newSysUserName').value = '';
+      document.getElementById('newSysUserLogin').value = '';
+      document.getElementById('newSysUserPass').value = '';
+      showToast('Usuario agregado al sistema.');
+    }
+
+    function deleteSystemUser(userId) {
+      if (userId === 'usr-admin') {
+        showToast('No puedes eliminar el usuario administrador principal.', 'warning');
+        return;
+      }
+      showConfirmDialog('Eliminar Usuario', '¿Deseas eliminar el acceso de este usuario?', () => {
+        appState.users = (appState.users || []).filter(u => u.id !== userId);
+        saveState();
+        renderSystemUsers();
+        showToast('Usuario eliminado.');
+      });
     }
 
     // =========================================================================
-    // MÓDULO 1: DASHBOARD GENERAL
+    // RENDERIZADO DE DASHBOARD Y ALUMNOS
     // =========================================================================
     function renderDashboard() {
-      const activeStudents = (appState.students || []).filter(s => s.activeStatus !== 'Inactivo');
-      const incomeTxs = (appState.transactions || []).filter(t => t.type === 'Ingreso');
-      const expenseTxs = (appState.transactions || []).filter(t => t.type === 'Egreso');
-
-      const totalIncome = incomeTxs.reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
-      const totalExpense = expenseTxs.reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
-      const netBalance = totalIncome - totalExpense;
-      const pendingStudents = activeStudents.filter(s => s.paymentStatus === 'Por vencer' || s.paymentStatus === 'Moroso');
-
-      const kpiTotal = document.getElementById('kpiTotalStudents');
-      const kpiInc = document.getElementById('kpiMonthlyIncome');
-      const kpiBal = document.getElementById('kpiNetBalance');
-      const kpiPend = document.getElementById('kpiPendingPayments');
-
-      if (kpiTotal) kpiTotal.textContent = activeStudents.length;
-      if (kpiInc) kpiInc.textContent = formatCLP(totalIncome);
-      if (kpiBal) kpiBal.textContent = `Balance neto: ${formatCLP(netBalance)}`;
-      if (kpiPend) kpiPend.textContent = pendingStudents.length;
-
-      // Lista candidatos a examen
-      const examList = document.getElementById('dashboardExamList');
-      if (examList) {
-        if (activeStudents.length === 0) {
-          examList.innerHTML = '<p class="text-xs text-slate-400 py-4 text-center">Sin alumnos activos registrados.</p>';
-        } else {
-          examList.innerHTML = activeStudents.slice(0, 5).map(s => {
-            const list = BELT_RANGES[s.group] || BELT_RANGES['7-12'];
-            const idx = list.indexOf(s.belt);
-            const nextBelt = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : 'Máximo grado grupo';
-            const badgeCls = BELT_COLORS[s.belt] || 'bg-slate-200 text-slate-800 border-slate-300';
-            return `
-              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200/70 dark:border-slate-800">
-                <div class="min-w-0">
-                  <p class="text-xs font-bold text-slate-900 dark:text-white truncate">${s.name}</p>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Próximo: <strong class="text-slate-700 dark:text-slate-200">${nextBelt}</strong></p>
-                </div>
-                <span class="belt-badge px-2.5 py-1 rounded-lg border text-[11px] font-bold shrink-0 ${badgeCls}">${s.belt}</span>
-              </div>
-            `;
-          }).join('');
-        }
-      }
-
-      // Lista alertas de mensualidades
-      const alertsList = document.getElementById('dashboardAlertsList');
-      if (alertsList) {
-        if (pendingStudents.length === 0) {
-          alertsList.innerHTML = '<p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold py-4 text-center">✓ Todos los alumnos activos están al día.</p>';
-        } else {
-          alertsList.innerHTML = pendingStudents.slice(0, 5).map(s => {
-            const isMoroso = s.paymentStatus === 'Moroso';
-            return `
-              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200/70 dark:border-slate-800">
-                <div class="min-w-0">
-                  <p class="text-xs font-bold text-slate-900 dark:text-white truncate">${s.name}</p>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400">${getGroupLabel(s.group)} • ${formatCLP(s.monthlyFee)}</p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${isMoroso ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'}">${s.paymentStatus}</span>
-                  <button onclick="openPaymentModal('${s.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">Cobrar</button>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-      }
-
-      renderDashboardCharts(activeStudents, incomeTxs, expenseTxs);
-    }
-
-    function renderDashboardCharts(activeStudents, incomeTxs, expenseTxs) {
-      if (typeof Chart === 'undefined') return;
-      const isDark = document.documentElement.classList.contains('dark');
-      const gridColor = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.25)';
-      const tickColor = isDark ? '#94a3b8' : '#475569';
-
-      // 1. Gráfico Flujo Financiero
-      const finCanvas = document.getElementById('financeChart');
-      if (finCanvas) {
-        if (financeChartInstance) financeChartInstance.destroy();
-        const monthsMap = {};
-        const now = new Date();
-        for (let i = 5; i >= 0; i--) {
-          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-          monthsMap[key] = { label: d.toLocaleDateString('es-CL', { month: 'short', year: '2-digit' }), inc: 0, exp: 0 };
-        }
-        incomeTxs.forEach(t => {
-          const key = String(t.date || '').slice(0, 7);
-          if (monthsMap[key]) monthsMap[key].inc += Number(t.amount) || 0;
-        });
-        expenseTxs.forEach(t => {
-          const key = String(t.date || '').slice(0, 7);
-          if (monthsMap[key]) monthsMap[key].exp += Number(t.amount) || 0;
-        });
-
-        const keys = Object.keys(monthsMap);
-        financeChartInstance = new Chart(finCanvas, {
-          type: 'bar',
-          data: {
-            labels: keys.map(k => monthsMap[k].label),
-            datasets: [
-              { label: 'Ingresos Netos', data: keys.map(k => monthsMap[k].inc), backgroundColor: '#10b981', borderRadius: 6 },
-              { label: 'Egresos', data: keys.map(k => monthsMap[k].exp), backgroundColor: '#f43f5e', borderRadius: 6 }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { labels: { color: tickColor, font: { size: 11 } } } },
-            scales: {
-              x: { grid: { display: false }, ticks: { color: tickColor } },
-              y: { grid: { color: gridColor }, ticks: { color: tickColor } }
-            }
-          }
-        });
-      }
-
-      // 2. Gráfico Distribución Etaria
-      const ageCanvas = document.getElementById('ageGroupChart');
-      if (ageCanvas) {
-        if (ageChartInstance) ageChartInstance.destroy();
-        const c36 = activeStudents.filter(s => s.group === '3-6').length;
-        const c712 = activeStudents.filter(s => s.group === '7-12').length;
-        const c13 = activeStudents.filter(s => s.group === '13+' || s.group === 'red-blacks' || s.group === 'black-belts').length;
-
-        const legendBox = document.getElementById('ageLegendSummary');
-        if (legendBox) {
-          legendBox.innerHTML = `
-            <div><span class="block text-[10px] text-slate-400">3–6 años</span><strong class="text-sm font-black text-amber-500">${c36}</strong></div>
-            <div><span class="block text-[10px] text-slate-400">7–12 años</span><strong class="text-sm font-black text-sky-500">${c712}</strong></div>
-            <div><span class="block text-[10px] text-slate-400">13+ años</span><strong class="text-sm font-black text-red-500">${c13}</strong></div>
-          `;
-        }
-
-        ageChartInstance = new Chart(ageCanvas, {
-          type: 'doughnut',
-          data: {
-            labels: ['Tigers (3–6)', 'For Kids (7–12)', 'Adultos / Avanzados (13+)'],
-            datasets: [{
-              data: [c36, c712, c13],
-              backgroundColor: ['#f59e0b', '#0ea5e9', '#ef4444'],
-              borderWidth: 0
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            cutout: '66%'
-          }
-        });
-      }
-
-      // 3. Gráfico Grupos de Entrenamiento
-      const grpCanvas = document.getElementById('trainingGroupsChart');
-      if (grpCanvas) {
-        if (trainingGroupsChartInstance) trainingGroupsChartInstance.destroy();
-        const labels = ['Tigers (3-6)', 'For Kids (7-12)', 'Adultos (13+)', 'Rojo Negros', 'Cint. Negros', 'Leadership', 'Legacy', 'Instructor'];
-        const counts = [
-          activeStudents.filter(s => s.group === '3-6').length,
-          activeStudents.filter(s => s.group === '7-12').length,
-          activeStudents.filter(s => s.group === '13+').length,
-          activeStudents.filter(s => s.group === 'red-blacks').length,
-          activeStudents.filter(s => s.group === 'black-belts').length,
-          activeStudents.filter(s => s.isLeadership).length,
-          activeStudents.filter(s => s.isLegacy).length,
-          activeStudents.filter(s => s.isInstructor).length
-        ];
-        const totalTag = document.getElementById('trainingGroupsTotalTag');
-        if (totalTag) totalTag.textContent = `${activeStudents.length} alumnos activos`;
-
-        trainingGroupsChartInstance = new Chart(grpCanvas, {
-          type: 'bar',
-          data: {
-            labels,
-            datasets: [{
-              label: 'Alumnos',
-              data: counts,
-              backgroundColor: ['#f59e0b', '#0ea5e9', '#ef4444', '#be123c', '#1e293b', '#d97706', '#0284c7', '#7c3aed'],
-              borderRadius: 6
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } } },
-              y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, stepSize: 1 } }
-            }
-          }
-        });
-      }
-    }
-
-    // =========================================================================
-    // MÓDULO 2: ALUMNOS Y PROGRESIÓN TÉCNICA
-    // =========================================================================
-    function populateBeltSelectByGroup(selectedBelt = '') {
-      const grp = document.getElementById('stuGroup')?.value || '7-12';
-      const select = document.getElementById('stuBelt');
-      if (!select) return;
-      const belts = BELT_RANGES[grp] || BELT_RANGES['7-12'];
-      select.innerHTML = belts.map(b => `<option value="${b}">${b}</option>`).join('');
-      if (selectedBelt && belts.includes(selectedBelt)) {
-        select.value = selectedBelt;
-      }
-    }
-
-    function calculateAgeFromBirthDate() {
-      const birth = document.getElementById('stuBirthDate')?.value;
-      const ageInp = document.getElementById('stuAge');
-      if (!birth || !ageInp) return;
-      const age = calculateExactAge(birth);
-      if (age !== null) {
-        ageInp.value = age;
-        const grpSel = document.getElementById('stuGroup');
-        if (grpSel && grpSel.value !== 'red-blacks' && grpSel.value !== 'black-belts') {
-          if (age <= 6) grpSel.value = '3-6';
-          else if (age <= 12) grpSel.value = '7-12';
-          else grpSel.value = '13+';
-          populateBeltSelectByGroup();
-        }
-      }
-    }
-
-    function renderStudents() {
-      const grid = document.getElementById('studentsGrid');
-      if (!grid) return;
-
-      const q = (document.getElementById('studentSearchInput')?.value || '').trim().toLowerCase();
-      const activeFilter = document.getElementById('studentActiveFilter')?.value || 'Activo';
-      const groupFilter = document.getElementById('studentGroupFilter')?.value || 'ALL';
-      const payFilter = document.getElementById('studentPaymentFilter')?.value || 'ALL';
-
-      const filtered = (appState.students || []).filter(s => {
-        if (activeFilter !== 'ALL' && (s.activeStatus || 'Activo') !== activeFilter) return false;
-        if (groupFilter !== 'ALL') {
-          if (groupFilter === 'LEADERSHIP' && !s.isLeadership) return false;
-          else if (groupFilter === 'LEGACY' && !s.isLegacy) return false;
-          else if (groupFilter === 'INSTRUCTOR' && !s.isInstructor) return false;
-          else if (!['LEADERSHIP', 'LEGACY', 'INSTRUCTOR'].includes(groupFilter) && s.group !== groupFilter) return false;
-        }
-        if (payFilter !== 'ALL' && s.paymentStatus !== payFilter) return false;
-        if (q) {
-          const text = `${s.name} ${s.rut} ${s.belt} ${getGroupLabel(s.group)}`.toLowerCase();
-          if (!text.includes(q)) return false;
-        }
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white dark:bg-navy-900 rounded-2xl p-10 text-center border border-slate-200 dark:border-slate-800 text-sm text-slate-400">No se encontraron alumnos con los filtros seleccionados.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(s => {
-        const badgeCls = BELT_COLORS[s.belt] || 'bg-slate-200 text-slate-800 border-slate-300';
-        const isActive = (s.activeStatus || 'Activo') === 'Activo';
-        const payColor = s.paymentStatus === 'Al día'
-          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-          : s.paymentStatus === 'Por vencer'
-            ? 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
-            : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300';
-
-        const belts = BELT_RANGES[s.group] || BELT_RANGES['7-12'];
-        const curIdx = belts.indexOf(s.belt);
-        const nextBelt = curIdx >= 0 && curIdx < belts.length - 1 ? belts[curIdx + 1] : null;
-        const ageDisplay = s.birthDate ? (calculateExactAge(s.birthDate) ?? s.age) : s.age;
-
-        return `
-          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2">
-                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white truncate">${s.name}</h3>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isActive ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}">${isActive ? 'Activo' : 'Inactivo'}</span>
-                  </div>
-                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">RUT: <span class="font-mono font-semibold">${s.rut}</span> • ${ageDisplay || '-'} años</p>
-                </div>
-                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 ${payColor}">${s.paymentStatus}</span>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="belt-badge px-3 py-1 rounded-lg border text-xs font-extrabold ${badgeCls}">${s.belt}</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-semibold">${getGroupLabel(s.group)}</span>
-                ${s.isLeadership ? '<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 text-[10px] font-bold">★ Leadership</span>' : ''}
-                ${s.isLegacy ? '<span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 text-[10px] font-bold">★ Legacy</span>' : ''}
-                ${s.isInstructor ? '<span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 text-[10px] font-bold">★ Instructor</span>' : ''}
-                ${s.isXtrem ? '<span class="px-2 py-0.5 rounded-md bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300 text-[10px] font-bold">★ Programa Xtrem (+$20.000)</span>' : ''}
-              </div>
-
-              <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs">
-                <div>
-                  <span class="text-slate-400 block text-[10px] uppercase font-bold">Mensualidad</span>
-                  <strong class="text-slate-900 dark:text-white font-extrabold">${formatCLP(s.monthlyFee)}</strong>
-                </div>
-                <div class="text-right">
-                  <span class="text-slate-400 block text-[10px] uppercase font-bold">Siguiente Grado</span>
-                  <strong class="text-slate-700 dark:text-slate-200">${nextBelt || 'Grado máximo grupo'}</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <button onclick="openPaymentModal('${s.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">+ Pago</button>
-                ${nextBelt ? `<button onclick="promoteStudentBelt('${s.id}')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors" title="Ascender a ${nextBelt}">↑ Ascender</button>` : ''}
-              </div>
-              <div class="flex items-center gap-1">
-                <button onclick="openStudentModal('${s.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Editar</button>
-                <button onclick="deleteStudent('${s.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40">Eliminar</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openStudentModal(studentId = '') {
-      const title = document.getElementById('studentModalTitle');
-      const autoBox = document.getElementById('stuAutoPaymentOptions');
-      const s = studentId ? (appState.students || []).find(item => item.id === studentId) : null;
-
-      document.getElementById('stuId').value = s ? s.id : '';
-      document.getElementById('stuName').value = s ? s.name : '';
-      document.getElementById('stuRut').value = s ? s.rut : '';
-      document.getElementById('stuBirthDate').value = s ? (s.birthDate || '') : '';
-      document.getElementById('stuAge').value = s ? (s.age || '') : '';
-      document.getElementById('stuGroup').value = s ? (s.group || '7-12') : '7-12';
-      populateBeltSelectByGroup(s ? s.belt : '');
-      document.getElementById('stuIsLeadership').checked = Boolean(s?.isLeadership);
-      document.getElementById('stuIsLegacy').checked = Boolean(s?.isLegacy);
-      document.getElementById('stuIsInstructor').checked = Boolean(s?.isInstructor);
-      document.getElementById('stuIsXtrem').checked = Boolean(s?.isXtrem);
-      document.getElementById('stuActiveStatus').value = s ? (s.activeStatus || 'Activo') : 'Activo';
-      document.getElementById('stuPaymentStatus').value = s ? (s.paymentStatus || 'Al día') : 'Al día';
-      document.getElementById('stuMonthlyFee').value = s ? (s.monthlyFee ?? 45000) : 45000;
-
-      if (title) title.textContent = s ? 'Editar Ficha de Alumno' : 'Matricular Nuevo Alumno';
-      if (autoBox) autoBox.classList.toggle('hidden', Boolean(s));
-      openModal('studentModal');
-    }
-
-    function onStudentXtremToggle() {
-      const checked = document.getElementById('stuIsXtrem')?.checked;
-      const feeInp = document.getElementById('stuMonthlyFee');
-      if (!feeInp) return;
-      const current = Number(feeInp.value) || 0;
-      if (checked) {
-        feeInp.value = current + 20000;
-      } else {
-        feeInp.value = Math.max(0, current - 20000);
-      }
-    }
-
-    function saveStudent(event) {
-      event.preventDefault();
-      const id = document.getElementById('stuId').value;
-      const name = document.getElementById('stuName').value.trim();
-      const rut = document.getElementById('stuRut').value.trim();
-      const birthDate = document.getElementById('stuBirthDate').value;
-      const age = Number(document.getElementById('stuAge').value) || calculateExactAge(birthDate) || 8;
-      const group = document.getElementById('stuGroup').value;
-      const belt = document.getElementById('stuBelt').value;
-      const isLeadership = document.getElementById('stuIsLeadership').checked;
-      const isLegacy = document.getElementById('stuIsLegacy').checked;
-      const isInstructor = document.getElementById('stuIsInstructor').checked;
-      const isXtrem = document.getElementById('stuIsXtrem').checked;
-      const activeStatus = document.getElementById('stuActiveStatus').value;
-      const paymentStatus = document.getElementById('stuPaymentStatus').value;
-      const monthlyFee = Number(document.getElementById('stuMonthlyFee').value) || 0;
-
-      if (id) {
-        const existing = (appState.students || []).find(s => s.id === id);
-        if (existing) {
-          Object.assign(existing, {
-            name, rut, birthDate, age, group, belt,
-            isLeadership, isLegacy, isInstructor, isXtrem, activeStatus, paymentStatus, monthlyFee
-          });
-        }
-        showToast('Ficha de alumno actualizada.');
-      } else {
-        const newStudent = {
-          id: 'stu-' + Date.now(),
-          name, rut, birthDate, age, group, belt,
-          isLeadership, isLegacy, isInstructor, isXtrem, activeStatus, paymentStatus, monthlyFee
-        };
-        appState.students.unshift(newStudent);
-
-        const autoPay = document.getElementById('stuAutoCreatePayment')?.checked;
-        if (autoPay && monthlyFee > 0) {
-          const method = document.getElementById('stuInitialPaymentMethod')?.value || 'Pago con transferencia';
-          const breakdown = getCommissionBreakdown(monthlyFee, method);
-          appState.transactions.unshift({
-            id: 'tx-' + Date.now(),
-            type: 'Ingreso',
-            category: 'Mensualidad',
-            studentId: newStudent.id,
-            studentName: newStudent.name,
-            studentRut: newStudent.rut,
-            studentGroup: getGroupLabel(newStudent.group),
-            purchaseDetail: 'Matrícula / Primera mensualidad',
-            paymentMethod: method,
-            receiptCode: 'MAT-' + String(Date.now()).slice(-4),
-            grossAmount: breakdown.gross,
-            costAmount: 0,
-            ivaAmount: breakdown.ivaAmount,
-            commissionRate: breakdown.commissionRate,
-            commissionAmount: breakdown.commissionAmount,
-            amount: breakdown.netAmount,
-            date: getRelativeDate(0),
-            reconciled: false,
-            note: 'Ingreso automático al matricular'
-          });
-        }
-        showToast('Alumno matriculado correctamente.');
-      }
-
-      saveState();
-      closeModal('studentModal');
-      renderStudents();
-      renderDashboard();
-    }
-
-    function promoteStudentBelt(studentId) {
-      const s = (appState.students || []).find(item => item.id === studentId);
-      if (!s) return;
-      const belts = BELT_RANGES[s.group] || BELT_RANGES['7-12'];
-      const idx = belts.indexOf(s.belt);
-      if (idx >= 0 && idx < belts.length - 1) {
-        s.belt = belts[idx + 1];
-        saveState();
-        renderStudents();
-        renderDashboard();
-        showToast(`${s.name} ascendió a ${s.belt}.`);
-      }
-    }
-
-    function deleteStudent(studentId) {
-      const s = (appState.students || []).find(item => item.id === studentId);
-      if (!s) return;
-      showConfirmDialog('Eliminar Alumno', `¿Deseas eliminar a ${s.name} de la nómina?`, () => {
-        appState.students = (appState.students || []).filter(item => item.id !== studentId);
-        saveState();
-        renderStudents();
-        renderDashboard();
-        showToast('Alumno eliminado.');
-      });
-    }
-
-    // =========================================================================
-    // IMPORTACIÓN MASIVA DE ALUMNOS (EXCEL / CSV)
-    // =========================================================================
-    let parsedBulkStudentRows = [];
-
-    function parseExcelDateValue(rawVal) {
-      if (!rawVal) return '';
-      if (rawVal instanceof Date && !isNaN(rawVal.getTime())) {
-        return rawVal.toISOString().split('T')[0];
-      }
-      if (typeof rawVal === 'number' && rawVal > 20000 && rawVal < 80000) {
-        const utcDays = Math.floor(rawVal - 25569);
-        const d = new Date(utcDays * 86400 * 1000);
-        if (!isNaN(d.getTime())) return d.toISOString().split('T')[0];
-      }
-      const str = String(rawVal).trim();
-      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
-      const dmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-      if (dmy) {
-        return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
-      }
-      return '';
-    }
-
-    function openBulkImportModal() {
-      parsedBulkStudentRows = [];
-      const fileInp = document.getElementById('bulkExcelFileInput');
-      const label = document.getElementById('bulkExcelFileLabel');
-      const badge = document.getElementById('bulkSummaryBadge');
-      const btn = document.getElementById('confirmBulkImportBtn');
-      const tbody = document.getElementById('bulkPreviewTableBody');
-      if (fileInp) fileInp.value = '';
-      if (label) label.textContent = 'Elegir archivo (.xlsx, .xls, .csv)';
-      if (badge) badge.textContent = 'Ningún archivo cargado aún';
-      if (btn) btn.disabled = true;
-      if (tbody) tbody.innerHTML = '<tr><td colspan="13" class="py-8 text-center text-slate-400">Selecciona un archivo Excel para previsualizar los alumnos antes de importar.</td></tr>';
-      openModal('bulkImportModal');
-    }
-
-    function downloadStudentsExcelTemplate() {
-      const sample = [
-        [
-          'Estado del alumno',
-          'Rut',
-          'Nombre y apellido',
-          'Grupo',
-          'Fecha de inicio',
-          'Fecha de nacimiento',
-          'Edad',
-          'Tipo de plan',
-          'Veces por semana de entrenamiento',
-          'Valor de plan',
-          'Medio de pago'
-        ],
-        [
-          'Activo',
-          '23.456.789-1',
-          'Camila Soto Pérez',
-          'Grupo For Kids (7–12 años)',
-          '2026-03-01',
-          '2017-04-12',
-          9,
-          'Mensual',
-          '2 veces por semana',
-          45000,
-          'Pago con transferencia'
-        ],
-        [
-          'Activo',
-          '25.111.222-3',
-          'Diego Herrera Ruiz',
-          'Grupo Tigers (3–6 años)',
-          '2026-04-10',
-          '2020-09-03',
-          5,
-          'Trimestral',
-          '3 veces por semana',
-          48000,
-          'Pago con tarjeta de debito'
-        ]
-      ];
-      if (typeof XLSX !== 'undefined') {
-        const ws = XLSX.utils.aoa_to_sheet(sample);
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, 'Alumnos');
-        XLSX.writeFile(wb, 'Plantilla_Alumnos_Taekwondo.xlsx');
-      } else {
-        const csv = sample.map(r => r.join(';')).join('\n');
-        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = 'Plantilla_Alumnos_Taekwondo.csv';
-        link.click();
-      }
-    }
-
-    function resolveGroupCodeFromExcel(rawGroup, age) {
-      const g = String(rawGroup || '').trim().toLowerCase();
-      if (['3-6', '7-12', '13+', 'red-blacks', 'black-belts'].includes(g)) return g;
-      if (g.includes('tiger') || g.includes('3-6') || g.includes('3–6')) return '3-6';
-      if (g.includes('kid') || g.includes('7-12') || g.includes('7–12')) return '7-12';
-      if (g.includes('rojo negro') || g.includes('red')) return 'red-blacks';
-      if (g.includes('cinturon negro') || g.includes('cinturón negro') || g.includes('black') || g.includes('dan')) return 'black-belts';
-      if (g.includes('adulto') || g.includes('13+')) return '13+';
-      return age <= 6 ? '3-6' : age <= 12 ? '7-12' : '13+';
-    }
-
-    function handleBulkExcelFile(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      document.getElementById('bulkExcelFileLabel').textContent = file.name;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        try {
-          if (typeof XLSX === 'undefined') {
-            showToast('La librería Excel no está disponible.', 'error');
-            return;
-          }
-          const workbook = XLSX.read(e.target.result, { type: 'array', cellDates: true });
-          const sheet = workbook.Sheets[workbook.SheetNames[0]];
-          const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
-
-          parsedBulkStudentRows = rows.map(r => {
-            // Soportar lectura tanto por encabezados exactos como por posición de columna si es necesario
-            const vals = Object.values(r);
-            const rawStatus = String(r['Estado del alumno'] ?? r['Estado'] ?? vals[0] ?? 'Activo').trim();
-            const activeStatus = rawStatus.toLowerCase().startsWith('inact') ? 'Inactivo' : 'Activo';
-
-            const rut = String(r['Rut'] ?? r['RUT'] ?? vals[1] ?? '').trim();
-            const name = String(r['Nombre y apellido'] ?? r['Nombre'] ?? r['Nombre Completo'] ?? vals[2] ?? '').trim();
-            const rawGroup = String(r['Grupo'] ?? vals[3] ?? '').trim();
-            const startDate = parseExcelDateValue(r['Fecha de inicio'] ?? r['Fecha Inicio'] ?? vals[4] ?? '');
-            const birthDate = parseExcelDateValue(r['Fecha de nacimiento'] ?? r['Fecha de naciemiento'] ?? r['Fecha Nacimiento'] ?? vals[5] ?? '');
-            const rawAge = Number(r['Edad'] ?? vals[6] ?? 0);
-            const age = rawAge > 0 ? rawAge : (calculateExactAge(birthDate) || 8);
-
-            const group = resolveGroupCodeFromExcel(rawGroup, age);
-            const defaultBelt = (BELT_RANGES[group] || BELT_RANGES['7-12'])[0];
-            const belt = String(r['Cinturón'] || r['Cinturon'] || r['Grado'] || defaultBelt).trim() || defaultBelt;
-
-            const planType = String(r['Tipo de plan'] ?? vals[7] ?? 'Mensual').trim() || 'Mensual';
-            const weeklyFrequency = String(r['Veces por semana de entrenamiento'] ?? vals[8] ?? '').trim();
-            const monthlyFee = Number(String(r['Valor de plan'] ?? r['Mensualidad'] ?? vals[9] ?? '45000').replace(/[^0-9]/g, '')) || 45000;
-            const paymentMethod = String(r['Medio de pago'] ?? vals[10] ?? 'Pago con transferencia').trim() || 'Pago con transferencia';
-
-            return {
-              activeStatus,
-              rut,
-              name,
-              group,
-              startDate,
-              birthDate,
-              age,
-              belt,
-              planType,
-              weeklyFrequency,
-              monthlyFee,
-              paymentMethod,
-              paymentStatus: 'Al día',
-              valid: Boolean(name)
-            };
-          }).filter(r => r.valid);
-
-          reRenderBulkPreview();
-        } catch (err) {
-          console.error(err);
-          showToast('No se pudo leer el archivo Excel.', 'error');
-        }
-      };
-      reader.readAsArrayBuffer(file);
-    }
-
-    function reRenderBulkPreview() {
-      const tbody = document.getElementById('bulkPreviewTableBody');
-      const badge = document.getElementById('bulkSummaryBadge');
-      const btn = document.getElementById('confirmBulkImportBtn');
-      const mode = document.getElementById('bulkDuplicateMode')?.value || 'skip';
-      if (!tbody) return;
-
-      if (parsedBulkStudentRows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="13" class="py-8 text-center text-slate-400">No se encontraron filas válidas en el archivo.</td></tr>';
-        if (badge) badge.textContent = '0 filas válidas';
-        if (btn) btn.disabled = true;
-        return;
-      }
-
-      const existingRuts = new Set((appState.students || []).map(s => normalizeRut(s.rut)).filter(Boolean));
-      let readyCount = 0;
-
-      tbody.innerHTML = parsedBulkStudentRows.map((row, i) => {
-        const isDup = row.rut && existingRuts.has(normalizeRut(row.rut));
-        const statusText = isDup
-          ? (mode === 'skip' ? 'Omitido (RUT existe)' : 'Actualizará ficha')
-          : 'Nuevo ingreso';
-        if (!isDup || mode === 'update') readyCount++;
-        return `
-          <tr>
-            <td class="py-2 px-3 text-slate-400">${i + 1}</td>
-            <td class="py-2 px-3 font-semibold">${row.activeStatus}</td>
-            <td class="py-2 px-3 font-mono whitespace-nowrap">${row.rut || '-'}</td>
-            <td class="py-2 px-3 font-bold">${row.name}</td>
-            <td class="py-2 px-3">${getGroupLabel(row.group)}</td>
-            <td class="py-2 px-3 font-mono">${row.startDate || '-'}</td>
-            <td class="py-2 px-3 font-mono">${row.birthDate || '-'}</td>
-            <td class="py-2 px-3 text-center">${row.age}</td>
-            <td class="py-2 px-3">${row.planType}</td>
-            <td class="py-2 px-3">${row.weeklyFrequency || '-'}</td>
-            <td class="py-2 px-3 text-right font-bold">${formatCLP(row.monthlyFee)}</td>
-            <td class="py-2 px-3">${row.paymentMethod}</td>
-            <td class="py-2 px-3 font-semibold whitespace-nowrap ${isDup && mode === 'skip' ? 'text-amber-600' : 'text-emerald-600'}">${statusText}</td>
-          </tr>
-        `;
-      }).join('');
-
-      if (badge) badge.textContent = `${readyCount} de ${parsedBulkStudentRows.length} alumnos listos para importar`;
-      if (btn) btn.disabled = readyCount === 0;
-    }
-
-    function confirmBulkImportStudents() {
-      const mode = document.getElementById('bulkDuplicateMode')?.value || 'skip';
-      let count = 0;
-      parsedBulkStudentRows.forEach((row, idx) => {
-        if (!row.valid) return;
-        const norm = normalizeRut(row.rut);
-        const existing = norm ? (appState.students || []).find(s => normalizeRut(s.rut) === norm) : null;
-        if (existing) {
-          if (mode === 'update') {
-            Object.assign(existing, {
-              activeStatus: row.activeStatus,
-              name: row.name,
-              group: row.group,
-              startDate: row.startDate || existing.startDate || '',
-              birthDate: row.birthDate || existing.birthDate || '',
-              age: row.age,
-              planType: row.planType,
-              weeklyFrequency: row.weeklyFrequency,
-              monthlyFee: row.monthlyFee,
-              paymentMethod: row.paymentMethod
-            });
-            count++;
-          }
-        } else {
-          appState.students.unshift({
-            id: 'stu-' + Date.now() + '-' + idx,
-            activeStatus: row.activeStatus,
-            rut: row.rut || '-',
-            name: row.name,
-            group: row.group,
-            startDate: row.startDate || '',
-            birthDate: row.birthDate || '',
-            age: row.age,
-            belt: row.belt,
-            planType: row.planType,
-            weeklyFrequency: row.weeklyFrequency,
-            monthlyFee: row.monthlyFee,
-            paymentMethod: row.paymentMethod,
-            isLeadership: false,
-            isLegacy: false,
-            isInstructor: false,
-            paymentStatus: 'Al día'
-          });
-          count++;
-        }
-      });
-
-      saveState();
-      closeModal('bulkImportModal');
-      renderStudents();
-      renderDashboard();
-      showToast(`Se procesaron ${count} alumnos correctamente.`);
-    }
-
-    // =========================================================================
-    // MÓDULO 3: FINANZAS, CONCILIACIÓN INTEGRAL Y REGISTRO DE PAGOS/EGRESOS
-    // =========================================================================
-    function renderFinance() {
-      const incomeTxs = (appState.transactions || []).filter(t => t.type === 'Ingreso');
-      const expenseTxs = (appState.transactions || []).filter(t => t.type === 'Egreso');
-
-      const grossIncome = incomeTxs.reduce((acc, t) => acc + (Number(t.grossAmount ?? t.amount) || 0), 0);
-      const totalIncome = incomeTxs.reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
-      const totalTaxesAndFees = Math.max(0, grossIncome - totalIncome);
-      const totalExpense = expenseTxs.reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
-      const netBalance = totalIncome - totalExpense;
-
       const setTxt = (id, val) => {
         const el = document.getElementById(id);
         if (el) el.textContent = val;
       };
 
-      setTxt('finTotalIncome', formatCLP(totalIncome));
-      setTxt('finTotalExpense', formatCLP(totalExpense));
-      setTxt('finNetBalance', formatCLP(netBalance));
+      const activeStudents = (appState.students || []).filter(s => s.activeStatus !== 'Inactivo');
+      const pendingMorosos = activeStudents.filter(s => s.paymentStatus === 'Moroso' || s.paymentStatus === 'Por vencer');
+      const incomeTxs = (appState.transactions || []).filter(t => t.type === 'Ingreso');
+      const expenseTxs = (appState.transactions || []).filter(t => t.type === 'Egreso');
+      const totalIncome = incomeTxs.reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
+      const totalExpense = expenseTxs.reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
+      const netBalance = totalIncome - totalExpense;
+      const pendingReports = (appState.reports || []).filter(r => r.status !== 'Reportado').length;
 
-      // 1. Cuadre Global de Caja
-      const reportedItems = (appState.reports || []).filter(r => r.status === 'Reportado');
-      const pendingReportItems = (appState.reports || []).filter(r => r.status !== 'Reportado');
-      const reportedTotal = reportedItems.reduce((acc, r) => acc + (Number(r.amount) || 0), 0);
-      const pendingReportsTotal = pendingReportItems.reduce((acc, r) => acc + (Number(r.amount) || 0), 0);
+      setTxt('dashActiveStudents', activeStudents.length);
+      setTxt('dashMorososCount', pendingMorosos.length);
+      setTxt('dashTotalIncome', formatCLP(totalIncome));
+      setTxt('dashTotalExpense', formatCLP(totalExpense));
+      setTxt('dashNetBalance', formatCLP(netBalance));
+      setTxt('dashPendingReports', pendingReports);
 
-      setTxt('recGrossIncome', formatCLP(grossIncome));
-      setTxt('recTaxesAndFees', '-' + formatCLP(totalTaxesAndFees));
-      setTxt('recNetIncome', formatCLP(totalIncome));
-      setTxt('recOperatingExpenses', '-' + formatCLP(totalExpense));
-      setTxt('recPaidReports', '-' + formatCLP(reportedTotal));
-      setTxt('recFinalResult', formatCLP(netBalance));
+      // Si los lienzos de gráficos existen en el DOM, actualizarlos de forma segura
+      try {
+        if (typeof Chart !== 'undefined') {
+          const finCanvas = document.getElementById('financeChart');
+          if (finCanvas) {
+            if (financeChartInstance) financeChartInstance.destroy();
+            financeChartInstance = new Chart(finCanvas, {
+              type: 'bar',
+              data: {
+                labels: ['Ingresos Netos', 'Egresos', 'Balance'],
+                datasets: [{
+                  label: 'CLP',
+                  data: [totalIncome, totalExpense, netBalance],
+                  backgroundColor: ['#10b981', '#f43f5e', '#3b82f6'],
+                  borderRadius: 8
+                }]
+              },
+              options: { responsive: true, maintainAspectRatio: false }
+            });
+          }
 
-      // 2. Cuadre Unificado de Costos vs. Reportes y Egresos
-      const examIncomeTxs = incomeTxs.filter(t => t.category === 'Examen de club' || t.category === 'Examen especiales');
-      const otherCostIncomeTxs = incomeTxs.filter(t => t.category !== 'Examen de club' && t.category !== 'Examen especiales' && resolveSaleCost(t.category, t.purchaseDetail, t.costAmount) > 0);
-
-      const examCostTotal = examIncomeTxs.reduce((acc, t) => acc + resolveSaleCost(t.category, t.purchaseDetail, t.costAmount), 0);
-      const otherCostTotal = otherCostIncomeTxs.reduce((acc, t) => acc + resolveSaleCost(t.category, t.purchaseDetail, t.costAmount), 0);
-      const totalExpectedCosts = examCostTotal + otherCostTotal;
-
-      const reportRelatedExpenses = expenseTxs.filter(t =>
-        (t.category || '').toLowerCase().includes('reporte') ||
-        (t.category || '').toLowerCase().includes('casa central') ||
-        (t.category || '').toLowerCase().includes('implementos') ||
-        (t.note || '').toLowerCase().includes('reporte')
-      );
-      const registeredReportExpensesTotal = reportRelatedExpenses.reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
-
-      const costDifference = Math.max(0, totalExpectedCosts - (pendingReportsTotal + registeredReportExpensesTotal));
-
-      setTxt('recExamCount', examIncomeTxs.length);
-      setTxt('recExamCostSubtotal', formatCLP(examCostTotal));
-      setTxt('recOtherCostCount', otherCostIncomeTxs.length);
-      setTxt('recOtherCostSubtotal', formatCLP(otherCostTotal));
-      setTxt('recExpectedExamReports', formatCLP(totalExpectedCosts));
-      setTxt('recReportCount', pendingReportItems.length);
-      setTxt('recPendingReportsVal', formatCLP(pendingReportsTotal));
-      setTxt('recRegisteredReports', formatCLP(registeredReportExpensesTotal));
-
-      const diffEl = document.getElementById('recExamDifference');
-      const statusPill = document.getElementById('recExamStatusPill');
-      const globalBadge = document.getElementById('finReconcileGlobalBadge');
-      const alertBox = document.getElementById('recMissingReportsAlert');
-      const alertText = document.getElementById('recMissingReportsText');
-      const alertActions = document.getElementById('recMissingReportsActions');
-
-      if (diffEl) {
-        diffEl.textContent = formatCLP(costDifference);
-        diffEl.className = costDifference === 0 ? 'text-base font-black text-emerald-600 dark:text-emerald-400' : 'text-base font-black text-rose-600 dark:text-rose-400';
-      }
-      if (statusPill) {
-        statusPill.textContent = costDifference === 0 ? '✓ Conciliado en $0' : 'Diferencia detectada';
-        statusPill.className = costDifference === 0
-          ? 'px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-          : 'px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300';
-      }
-      if (globalBadge) {
-        globalBadge.textContent = costDifference === 0 ? '✓ Caja y Costos Cuadrados' : `⚠ Diferencia por cuadrar: ${formatCLP(costDifference)}`;
-        globalBadge.className = costDifference === 0
-          ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-          : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300';
-      }
-      if (alertBox && alertText && alertActions) {
-        if (costDifference > 0) {
-          alertBox.classList.remove('hidden');
-          alertText.textContent = `Existe una diferencia de ${formatCLP(costDifference)} sin respaldo en "Por Reportar" o en Egresos de Caja.`;
-          alertActions.innerHTML = `
-            <button type="button" onclick="openReportExpenseModal(${costDifference})" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold">
-              + Registrar Egreso del Reporte (${formatCLP(costDifference)})
-            </button>
-          `;
-        } else {
-          alertBox.classList.add('hidden');
+          const grpCanvas = document.getElementById('trainingGroupsChart');
+          if (grpCanvas) {
+            if (trainingGroupsChartInstance) trainingGroupsChartInstance.destroy();
+            const counts = {
+              '3-6': activeStudents.filter(s => s.group === '3-6').length,
+              '7-12': activeStudents.filter(s => s.group === '7-12').length,
+              '13+': activeStudents.filter(s => s.group === '13+').length,
+              'red-blacks': activeStudents.filter(s => s.group === 'red-blacks').length,
+              'black-belts': activeStudents.filter(s => s.group === 'black-belts').length
+            };
+            trainingGroupsChartInstance = new Chart(grpCanvas, {
+              type: 'doughnut',
+              data: {
+                labels: ['Tigers (3–6)', 'For Kids (7–12)', 'Adultos (13+)', 'Rojo Negros', 'Cint. Negros'],
+                datasets: [{
+                  data: Object.values(counts),
+                  backgroundColor: ['#f59e0b', '#3b82f6', '#10b981', '#ef4444', '#0f172a']
+                }]
+              },
+              options: { responsive: true, maintainAspectRatio: false }
+            });
+          }
         }
+      } catch (err) {
+        console.warn('No se pudieron actualizar los gráficos del dashboard:', err);
       }
+    }
 
-      // 3. Cuadre por Métodos de Pago
-      const methodsList = [
-        'Pago con transferencia',
-        'Pago con efectivo',
-        'Pago con tarjeta de debito',
-        'Pago con tarjeta de crédito',
-        'Pago con tarjeta de prepago'
-      ];
-      const pmBody = document.getElementById('recPaymentMethodsBody');
-      if (pmBody) {
-        pmBody.innerHTML = methodsList.map(m => {
-          const matching = incomeTxs.filter(t => (t.paymentMethod || '') === m);
-          const mGross = matching.reduce((acc, t) => acc + (Number(t.grossAmount ?? t.amount) || 0), 0);
-          const mNet = matching.reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
-          const mRec = matching.filter(t => t.reconciled).reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
-          return `
-            <tr>
-              <td class="py-1.5 pr-2 font-semibold text-slate-700 dark:text-slate-200">${m}</td>
-              <td class="py-1.5 px-2 text-center text-slate-500">${matching.length}</td>
-              <td class="py-1.5 px-2 text-right font-semibold">${formatCLP(mGross)}</td>
-              <td class="py-1.5 px-2 text-right font-bold text-emerald-600 dark:text-emerald-400">${formatCLP(mNet)}</td>
-              <td class="py-1.5 pl-2 text-right font-bold text-sky-600 dark:text-sky-400">${formatCLP(mRec)}</td>
-            </tr>
-          `;
-        }).join('');
-      }
-      const verifiedCount = (appState.transactions || []).filter(t => t.reconciled).length;
-      setTxt('recPaymentVerifiedTag', `${verifiedCount} / ${(appState.transactions || []).length} cuadrados`);
-
-      // 4. Cuadre de Stock e Inventario
-      const stockProducts = (appState.catalog || []).filter(c => c.category === 'Productos' || (typeof c.stock === 'number' && c.stock !== null));
-      const totalUnits = stockProducts.reduce((acc, c) => acc + (Number(c.stock) || 0), 0);
-      const totalCostVal = stockProducts.reduce((acc, c) => acc + ((Number(c.stock) || 0) * (Number(c.costPrice) || 0)), 0);
-      const totalSaleVal = stockProducts.reduce((acc, c) => acc + ((Number(c.stock) || 0) * (Number(c.salePrice) || 0)), 0);
-      setTxt('recStockUnits', `${totalUnits} un.`);
-      setTxt('recStockCostValue', formatCLP(totalCostVal));
-      setTxt('recStockSaleValue', formatCLP(totalSaleVal));
-      setTxt('recStockPotentialMargin', formatCLP(Math.max(0, totalSaleVal - totalCostVal)));
-
-      const lowStockItems = stockProducts.filter(c => Number(c.stock) <= 2);
-      const lowStockWarn = document.getElementById('recLowStockWarning');
-      if (lowStockWarn) {
-        lowStockWarn.textContent = lowStockItems.length > 0
-          ? `⚠ Stock bajo/agotado en: ${lowStockItems.map(i => `${i.detail} (${i.stock ?? 0})`).join(', ')}`
-          : '✓ Niveles de stock saludables.';
-      }
-
-      // 5. Tabla de Movimientos de Caja
-      const tbody = document.getElementById('financeTableBody');
+    function renderStudents() {
+      const tbody = document.getElementById('studentsTableBody');
       if (!tbody) return;
-      const recFilter = document.getElementById('finReconciledFilter')?.value || 'ALL';
-      const typeFilter = document.getElementById('finTypeFilter')?.value || 'ALL';
-
-      const visibleTxs = (appState.transactions || []).filter(t => {
-        if (typeFilter !== 'ALL' && t.type !== typeFilter) return false;
-        if (recFilter === 'PENDING' && t.reconciled) return false;
-        if (recFilter === 'RECONCILED' && !t.reconciled) return false;
-        return true;
-      });
-
-      if (visibleTxs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" class="py-8 text-center text-slate-400">No hay movimientos de caja para mostrar.</td></tr>';
+      const students = appState.students || [];
+      if (students.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-400">No hay alumnos registrados.</td></tr>';
         return;
       }
-
-      tbody.innerHTML = visibleTxs.map(t => {
-        const isInc = t.type === 'Ingreso';
-        const gross = Number(t.grossAmount ?? t.amount) || 0;
-        const net = Number(t.amount) || 0;
-        const detailLabel = isInc
-          ? `${t.studentName ? `<strong>${t.studentName}</strong> — ` : ''}${t.purchaseDetail || t.note || '-'}`
-          : (t.note || '-');
-
+      tbody.innerHTML = students.map(s => {
+        const beltClass = BELT_COLORS[s.belt] || 'bg-slate-100 text-slate-800 border-slate-300';
+        const statusColor = s.paymentStatus === 'Al día'
+          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+          : s.paymentStatus === 'Por vencer'
+            ? 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
+            : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300';
         return `
           <tr class="hover:bg-slate-50/80 dark:hover:bg-navy-950/60">
-            <td class="py-3 px-4 whitespace-nowrap font-mono">${t.date || '-'}</td>
+            <td class="py-3 px-4 font-bold text-slate-900 dark:text-white">${s.name}</td>
+            <td class="py-3 px-4 font-mono text-xs">${s.rut || '-'}</td>
+            <td class="py-3 px-4 text-xs">${getGroupLabel(s.group)}</td>
             <td class="py-3 px-4">
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${isInc ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'}">${t.type}</span>
+              <span class="belt-badge inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${beltClass}">${s.belt || '-'}</span>
             </td>
-            <td class="py-3 px-4 font-semibold">${t.category || '-'}</td>
-            <td class="py-3 px-4">${detailLabel}</td>
-            <td class="py-3 px-4 font-mono text-slate-500">${t.receiptCode || '-'}</td>
-            <td class="py-3 px-4 text-right font-semibold">${isInc ? formatCLP(gross) : '-'}</td>
-            <td class="py-3 px-4 text-right font-black ${isInc ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${isInc ? '+' : '-'}${formatCLP(net)}</td>
-            <td class="py-3 px-4 text-center">
-              <button onclick="toggleTransactionReconciled('${t.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${t.reconciled ? 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 hover:bg-amber-100'}">
-                ${t.reconciled ? '✓ Cuadrado' : 'Pendiente'}
-              </button>
+            <td class="py-3 px-4 text-xs font-semibold">${formatCLP(s.monthlyFee)}</td>
+            <td class="py-3 px-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${statusColor}">${s.paymentStatus || 'Al día'}</span>
             </td>
-            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-              ${isInc
-                ? `<button onclick="openEditPaymentModal('${t.id}')" class="px-2 py-1 rounded text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Editar</button>`
-                : `<button onclick="openEditExpenseModal('${t.id}')" class="px-2 py-1 rounded text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Editar</button>`}
-              <button onclick="deleteTransaction('${t.id}')" class="px-2 py-1 rounded text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40">Eliminar</button>
+            <td class="py-3 px-4 text-right">
+              <button onclick="openPaymentModal('${s.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Cobrar</button>
             </td>
           </tr>
         `;
@@ -5522,6 +4597,7 @@
       renderAcademyName();
       updateGlobalBadges();
       updateAutoSaveIndicator();
+      applySessionUI(getActiveSessionUser());
       renderDashboard();
     };
   </script>
